@@ -1,0 +1,42 @@
+# dependencias
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# varios
+.DS_Store
+*.pem
+npm-debug.log*
+
+# entorno y vercel
+.env*
+!.env.example
+.vercel
+
+# capturas de un sitio ajeno (solo investigación local)
+/research/capturas/
+
+# playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+.lighthouseci/
+
+# Blender: intermedios regenerables con scripts/blender/*.py
+/assets/render/
+/assets/*.blend
+/assets/*.log
+*.blend1
+__pycache__/
+/public/seq/_prueba/
+
+# HDRI de Poly Haven (CC0), se descargan de dl.polyhaven.org (ver CREDITOS.md)
+/assets/hdri/
