@@ -242,6 +242,12 @@ html:not(.mov) .seq-lienzo {
   .mov .seq[data-ajuste-p="ancho"] .seq-poster {
     object-fit: contain;
     object-position: 50% var(--alinea-p, 50%);
+    scale: var(--escala-p, 1);
+    transform-origin: 50% var(--alinea-p, 50%);
+  }
+  /* Watch en vertical: cabecera corta para que el reloj tenga su espacio. */
+  .mov .watch-cabeza .secundario {
+    display: none;
   }
 }
 
@@ -489,8 +495,13 @@ html:not(.mov) .iphone-colores {
    tiene el mismo fondo que la sección, así que el corrimiento no deja bordes). */
 @media (min-width: 768px) and (orientation: landscape) {
   .mov #airpods .seq-lienzo,
-  .mov #airpods .seq-poster {
+  .mov #airpods .seq-poster,
+  .mov #watch .seq-lienzo,
+  .mov #watch .seq-poster {
     translate: 20% 0;
+  }
+  .watch-cabeza h2 {
+    max-width: 9ch;
   }
   .airpods-cabeza h2 {
     max-width: 8.5ch;

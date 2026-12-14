@@ -1,0 +1,18 @@
+{
+ "pattern": "{dir}/%04d.webp",
+ "start": 1,
+ "fondo": "#ECEBE7",
+ "l": {
+  "dir": "l",
+  "total": 160,
+  "ancho": 1600,
+  "alto": 900
+ },
+ "p": {
+  "dir": "p",
+  "total": 160,
+  "ancho": 720,
+  "alto": 1080
+ },
+ "total": 160
+}

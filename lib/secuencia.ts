@@ -58,6 +58,10 @@ export class Secuencia {
   ajusteP: "cover" | "ancho" = "cover";
   /** Posición vertical (0 arriba, 1 abajo) de la imagen cuando sobra alto con «ancho». */
   alineaP = 0.5;
+  /** Escala extra (≤1) del fotograma con «ancho», para dejar aire a los textos. */
+  escalaP = 1;
+  /** Alto máximo del fotograma con «ancho», como fracción del lienzo (tabletas en vertical). */
+  altoMaxP = 1;
 
   constructor(
     private lienzo: HTMLCanvasElement,
@@ -166,8 +170,9 @@ export class Secuencia {
     if (real === this.pintado && forzar) return real;
     const img = this.imgs[real]!;
     const { width: w, height: h } = this.lienzo;
-    const porAncho = this.variante === "p" && this.ajusteP === "ancho" && img.naturalHeight * (w / img.naturalWidth) <= h;
-    const escala = porAncho ? w / img.naturalWidth : Math.max(w / img.naturalWidth, h / img.naturalHeight);
+    const eAncho = Math.min((w / img.naturalWidth) * this.escalaP, (h * this.altoMaxP) / img.naturalHeight);
+    const porAncho = this.variante === "p" && this.ajusteP === "ancho" && img.naturalHeight * eAncho <= h;
+    const escala = porAncho ? eAncho : Math.max(w / img.naturalWidth, h / img.naturalHeight);
     const dw = img.naturalWidth * escala;
     const dh = img.naturalHeight * escala;
     if (porAncho) {

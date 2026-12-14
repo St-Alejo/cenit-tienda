@@ -28,6 +28,10 @@ interface Props {
   ajusteP?: "cover" | "ancho";
   /** Posición vertical (0..1) del fotograma cuando `ajusteP` es «ancho». */
   alineaP?: number;
+  /** Escala (≤1) del fotograma en vertical con «ancho». */
+  escalaP?: number;
+  /** Alto máximo (fracción de la pantalla) del fotograma en vertical con «ancho». */
+  altoMaxP?: number;
 }
 
 const suave = (x: number) => x * x * (3 - 2 * x);
@@ -53,6 +57,8 @@ export function ScrollSecuencia({
   testId,
   ajusteP = "cover",
   alineaP = 0.5,
+  escalaP = 1,
+  altoMaxP = 1,
 }: Props) {
   const raiz = useRef<HTMLElement>(null);
   const lienzo = useRef<HTMLCanvasElement>(null);
@@ -69,6 +75,8 @@ export function ScrollSecuencia({
     const nueva = new Secuencia(c, b);
     nueva.ajusteP = ajusteP;
     nueva.alineaP = alineaP;
+    nueva.escalaP = escalaP;
+    nueva.altoMaxP = altoMaxP;
     nueva.onProgreso = (listos) => {
       if (listos === 1 && seq.current === nueva) r.dataset.listo = "";
       r.style.setProperty("--carga", String(listos / nueva.total));
@@ -177,7 +185,7 @@ export function ScrollSecuencia({
       data-secuencia={baseActiva}
       data-ajuste-p={ajusteP}
       className={`seq ${tema === "oscuro" ? "oscuro" : ""} ${className}`}
-      style={{ background: fondo, ["--recorrido" as string]: `${recorrido}vh`, ["--alinea-p" as string]: `${alineaP * 100}%` }}
+      style={{ background: fondo, ["--recorrido" as string]: `${recorrido}vh`, ["--alinea-p" as string]: `${alineaP * 100}%`, ["--escala-p" as string]: escalaP }}
     >
       <div className="seq-recorrido" data-seq-recorrido="">
         <div className="seq-escena">

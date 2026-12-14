@@ -42,4 +42,12 @@ export function traducirRuta(pathname: string, to: Locale): string {
 
 export const otroIdioma = (l: Locale): Locale => (l === "es" ? "en" : "es");
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://cenit-tienda.vercel.app").replace(/\/$/, "");
+/** URL pública; tolera espacios, BOM o saltos de línea en la variable y cae al dominio por defecto. */
+export const SITE_URL = (() => {
+  const crudo = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/[^\x21-\x7e]/g, "").replace(/\/$/, "");
+  try {
+    return new URL(crudo).origin;
+  } catch {
+    return "https://cenit-tienda.vercel.app";
+  }
+})();

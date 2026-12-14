@@ -25,13 +25,13 @@ export function SeccionWatch({ lang }: { lang: Locale }) {
     else scrollTo({ top: y, behavior: "smooth" });
   };
   return (
-    <ScrollSecuencia id="watch" testId="seq-watch" base="/seq/watch" recorrido={380} tema="claro" fondo="#ECEBE7" alt={t.watch.poster}>
+    <ScrollSecuencia id="watch" testId="seq-watch" base="/seq/watch" recorrido={380} tema="claro" fondo="#ECEBE7" alt={t.watch.poster} ajusteP="ancho" alineaP={0.8} escalaP={0.82} altoMaxP={0.68}>
       <div className="seq-capa" ref={ref}>
         <header className="contenedor watch-cabeza">
           <p className="t-eyebrow text-cenit-hondo">{t.watch.eyebrow}</p>
           <h2 className="t-h1 mt-4 max-w-[13ch]">{t.watch.titulo}</h2>
           <p className="secundario mt-5 max-w-[34ch]">{t.watch.texto}</p>
-          <Link href={ruta(lang, "producto", "apple-watch-series-11")} className="boton boton-borde mt-6 hidden md:inline-flex">
+          <Link href={ruta(lang, "producto", "apple-watch-series-11")} className="boton boton-borde mt-6">
             {t.watch.cta}
           </Link>
         </header>
