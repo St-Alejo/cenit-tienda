@@ -40,3 +40,6 @@ __pycache__/
 
 # HDRI de Poly Haven (CC0), se descargan de dl.polyhaven.org (ver CREDITOS.md)
 /assets/hdri/
+
+.vercel
+.env*
