@@ -24,15 +24,19 @@ interface Props {
   /** Contenido encima del lienzo: elementos con `data-rango="desde,hasta"` reciben --v (0..1). */
   children?: ReactNode;
   testId?: string;
+  /** En vertical: «ancho» encaja el fotograma a lo ancho (sin recortar el producto). */
+  ajusteP?: "cover" | "ancho";
+  /** Posición vertical (0..1) del fotograma cuando `ajusteP` es «ancho». */
+  alineaP?: number;
 }
 
 const suave = (x: number) => x * x * (3 - 2 * x);
 
 /**
  * Lienzo fijo que avanza con el scroll en ambos sentidos.
- * - Descarga cuando el tramo está a 1,5 pantallas (no en la carga inicial).
- * - El índice pintado persigue al del scroll con una interpolación (sensación de «scrub» suave).
- * - Cada hijo con `data-rango` recibe `--v` (entrada, sostén y salida si lleva `data-sale`).
+ * - Descarga cuando el tramo estÃ¡ a 1,5 pantallas (no en la carga inicial).
+ * - El Ã­ndice pintado persigue al del scroll con una interpolaciÃ³n (sensaciÃ³n de Â«scrubÂ» suave).
+ * - Cada hijo con `data-rango` recibe `--v` (entrada, sostÃ©n y salida si lleva `data-sale`).
  * - Sin JS o con reduced-motion: se ve el fotograma final y el texto en flujo normal.
  */
 export function ScrollSecuencia({
@@ -47,6 +51,8 @@ export function ScrollSecuencia({
   className = "",
   children,
   testId,
+  ajusteP = "cover",
+  alineaP = 0.5,
 }: Props) {
   const raiz = useRef<HTMLElement>(null);
   const lienzo = useRef<HTMLCanvasElement>(null);
@@ -61,6 +67,8 @@ export function ScrollSecuencia({
     const r = raiz.current;
     if (!c || !r) return;
     const nueva = new Secuencia(c, b);
+    nueva.ajusteP = ajusteP;
+    nueva.alineaP = alineaP;
     nueva.onProgreso = (listos) => {
       if (listos === 1 && seq.current === nueva) r.dataset.listo = "";
       r.style.setProperty("--carga", String(listos / nueva.total));
@@ -167,8 +175,9 @@ export function ScrollSecuencia({
       data-tema={tema}
       data-testid={testId}
       data-secuencia={baseActiva}
+      data-ajuste-p={ajusteP}
       className={`seq ${tema === "oscuro" ? "oscuro" : ""} ${className}`}
-      style={{ background: fondo, ["--recorrido" as string]: `${recorrido}vh` }}
+      style={{ background: fondo, ["--recorrido" as string]: `${recorrido}vh`, ["--alinea-p" as string]: `${alineaP * 100}%` }}
     >
       <div className="seq-recorrido" data-seq-recorrido="">
         <div className="seq-escena">

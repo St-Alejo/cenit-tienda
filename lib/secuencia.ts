@@ -1,13 +1,13 @@
 /**
- * Motor de secuencias de fotogramas sobre un <canvas> (sin GSAP: quien lo usa decide el índice).
+ * Motor de secuencias de fotogramas sobre un <canvas> (sin GSAP: quien lo usa decide el Ã­ndice).
  *
  * - Lee `manifest.json` de la carpeta base: total de fotogramas y, por variante (`l`/`landscape`
  *   horizontal, `p`/`portrait` vertical), carpeta y medidas. Acepta `total`, `frames` o `count`, y
  *   nombres con `{n}` o con `{dir}/%04d`.
  * - Carga progresiva: primero 1 de cada 8 fotogramas, luego 1 de cada 4, 1 de cada 2 y el resto;
  *   seis descargas a la vez, cada una decodificada antes de contar como lista.
- * - Pinta con ajuste `cover` y DPR `min(devicePixelRatio, 2)`; solo repinta si cambió el índice
- *   (o el fotograma más cercano disponible). Mientras falte el pedido, pinta el más cercano ya cargado.
+ * - Pinta con ajuste `cover` y DPR `min(devicePixelRatio, 2)`; solo repinta si cambiÃ³ el Ã­ndice
+ *   (o el fotograma mÃ¡s cercano disponible). Mientras falte el pedido, pinta el mÃ¡s cercano ya cargado.
  */
 
 type Variante = "l" | "p";
@@ -17,14 +17,16 @@ type Manifest = Medidas & {
   p?: Medidas;
   landscape?: Medidas;
   portrait?: Medidas;
-  /** Patrón con {dir} y %0Nd (estilo printf), p. ej. "{dir}/%04d.webp". */
+  /** PatrÃ³n con {dir} y %0Nd (estilo printf), p. ej. "{dir}/%04d.webp". */
   pattern?: string;
   pad?: number;
   start?: number;
-  /** Patrón de nombre con {n} (índice desde 1, rellenado a `digitos`). Por defecto «{n}.webp». */
+  /** PatrÃ³n de nombre con {n} (Ã­ndice desde 1, rellenado a `digitos`). Por defecto Â«{n}.webpÂ». */
   patron?: string;
   digitos?: number;
   ext?: string;
+  /** Color de fondo con el que se compusieron los fotogramas. */
+  fondo?: string;
 };
 
 const CONCURRENCIA = 6;
@@ -46,9 +48,16 @@ export class Secuencia {
   private destruida = false;
   private cargando = false;
   total = 0;
-  /** Se llama cuando el primer fotograma se pinta (para ocultar el póster) y en cada avance de carga. */
+  /** Se llama cuando el primer fotograma se pinta (para ocultar el pÃ³ster) y en cada avance de carga. */
   onProgreso?: (listos: number, total: number) => void;
   onFallo?: () => void;
+  /**
+   * Ajuste en la variante vertical: «cover» recorta como object-fit; «ancho» encaja la imagen a
+   * lo ancho y rellena arriba y abajo con el fondo del manifest (el producto nunca se corta).
+   */
+  ajusteP: "cover" | "ancho" = "cover";
+  /** Posición vertical (0 arriba, 1 abajo) de la imagen cuando sobra alto con «ancho». */
+  alineaP = 0.5;
 
   constructor(
     private lienzo: HTMLCanvasElement,
@@ -124,7 +133,7 @@ export class Secuencia {
           this.imgs[i] = img;
           listos++;
           this.onProgreso?.(listos, this.total);
-          // Si llegó uno más cercano al pedido, se repinta.
+          // Si llegÃ³ uno mÃ¡s cercano al pedido, se repinta.
           this.pintar(this.pedido, true);
         } catch {
           fallos++;
@@ -148,7 +157,7 @@ export class Secuencia {
     return -1;
   }
 
-  /** Pinta el fotograma `i` (o el más cercano cargado). Devuelve el índice realmente pintado. */
+  /** Pinta el fotograma `i` (o el mÃ¡s cercano cargado). Devuelve el Ã­ndice realmente pintado. */
   pintar(i: number, forzar = false) {
     if (!this.ctx || !this.total) return -1;
     this.pedido = Math.max(0, Math.min(this.total - 1, Math.round(i)));
@@ -157,10 +166,15 @@ export class Secuencia {
     if (real === this.pintado && forzar) return real;
     const img = this.imgs[real]!;
     const { width: w, height: h } = this.lienzo;
-    const escala = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+    const porAncho = this.variante === "p" && this.ajusteP === "ancho" && img.naturalHeight * (w / img.naturalWidth) <= h;
+    const escala = porAncho ? w / img.naturalWidth : Math.max(w / img.naturalWidth, h / img.naturalHeight);
     const dw = img.naturalWidth * escala;
     const dh = img.naturalHeight * escala;
-    this.ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    if (porAncho) {
+      this.ctx.fillStyle = this.manifest?.fondo ?? "#000";
+      this.ctx.fillRect(0, 0, w, h);
+    }
+    this.ctx.drawImage(img, (w - dw) / 2, porAncho ? (h - dh) * this.alineaP : (h - dh) / 2, dw, dh);
     this.pintado = real;
     return real;
   }
@@ -169,7 +183,7 @@ export class Secuencia {
     return this.pintado;
   }
 
-  /** Ajusta el lienzo a su caja CSS; si cambió la orientación, cambia de variante y recarga. */
+  /** Ajusta el lienzo a su caja CSS; si cambiÃ³ la orientaciÃ³n, cambia de variante y recarga. */
   medir() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.max(1, Math.round(this.lienzo.clientWidth * dpr));

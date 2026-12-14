@@ -7,8 +7,10 @@ import { porSlug } from "@/lib/productos";
 import { ScrollSecuencia } from "@/components/motion/ScrollSecuencia";
 
 const RANGOS = ["0.03,0.25", "0.25,0.47", "0.47,0.76", "0.76,0.99"];
+/** Lado de cada ficha: la 03 va a la derecha porque el primer plano de las lentes cae a la izquierda. */
+const LADOS = ["iphone-paso-i", "iphone-paso-d", "iphone-paso-d", "iphone-paso-i"];
 
-/** iPhone 17 Pro: giro completo, acercamiento a las cámaras y selector de color. */
+/** iPhone 17 Pro: giro completo, acercamiento a las cÃ¡maras y selector de color. */
 export function SeccionIphone({ lang, colores }: { lang: Locale; colores: string[] }) {
   const t = getDict(lang);
   const pro = porSlug("iphone-17-pro")!;
@@ -27,14 +29,14 @@ export function SeccionIphone({ lang, colores }: { lang: Locale; colores: string
       alt={t.iphone.poster}
     >
       <div className="seq-capa">
-        <header className="contenedor seq-cabeza paso" data-rango="0,0.16" data-sale="">
+        <header className="contenedor seq-cabeza paso" data-rango="0,0.13" data-sale="">
           <p className="t-eyebrow text-cenit">{t.iphone.eyebrow}</p>
-          <h2 className="t-h1 mt-4 max-w-[14ch]">{t.iphone.titulo}</h2>
+          <h2 className="t-h1 mt-4 max-w-[14ch] md:max-w-[8ch]">{t.iphone.titulo}</h2>
         </header>
         {t.iphone.pasos.map((p, i) => (
           <article
             key={p.titulo}
-            className={`iphone-paso paso ${i % 2 ? "iphone-paso-d" : "iphone-paso-i"}`}
+            className={`iphone-paso paso ${LADOS[i]}`}
             data-rango={RANGOS[i]}
             data-sale={i < 3 ? "" : undefined}
             data-testid={`iphone-paso-${i}`}

@@ -14,6 +14,8 @@ export function SeccionAirpods({ lang }: { lang: Locale }) {
       tema="claro"
       fondo="#F6F5F2"
       alt={t.airpods.poster}
+      ajusteP="ancho"
+      alineaP={0.3}
     >
       <div className="seq-capa">
         <header className="contenedor airpods-cabeza paso" data-rango="0,0.5" data-sale="">

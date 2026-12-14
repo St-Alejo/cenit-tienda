@@ -237,6 +237,14 @@ html:not(.mov) .seq-lienzo {
   display: none;
 }
 
+/* Vertical con ajuste «ancho»: el póster encaja igual que el lienzo (sin recortar). */
+@media (max-width: 767px), (orientation: portrait) {
+  .mov .seq[data-ajuste-p="ancho"] .seq-poster {
+    object-fit: contain;
+    object-position: 50% var(--alinea-p, 50%);
+  }
+}
+
 .mov .seq-poster-final,
 html:not(.mov) .seq-poster-inicio {
   display: none;
@@ -477,9 +485,27 @@ html:not(.mov) .iphone-colores {
   right: 0;
   bottom: 6vh;
 }
+/* Escritorio: texto en la columna izquierda y el producto corrido a la derecha (el lienzo
+   tiene el mismo fondo que la sección, así que el corrimiento no deja bordes). */
+@media (min-width: 768px) and (orientation: landscape) {
+  .mov #airpods .seq-lienzo,
+  .mov #airpods .seq-poster {
+    translate: 20% 0;
+  }
+  .airpods-cabeza h2 {
+    max-width: 8.5ch;
+  }
+  .mov .airpods-pie > * {
+    max-width: 30rem;
+  }
+}
 @media (max-width: 767px), (orientation: portrait) {
   .airpods-pie .t-lead {
     font-size: 0.98rem;
+  }
+  /* En vertical el producto ocupa el centro: el pie se queda con datos y botón. */
+  .mov .airpods-pie .t-lead {
+    display: none;
   }
   .mov .airpods-pie dl {
     grid-template-columns: repeat(3, 1fr);
