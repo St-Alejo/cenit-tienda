@@ -20,6 +20,18 @@ Los modelos del iPhone, los AirPods y el Apple Watch se construyen por código e
 Cycles. Son interpretaciones de estudio para una tienda ficticia; no usan archivos,
 imágenes ni texturas de Apple.
 
+## Fotografía generada con IA
+
+Imágenes creadas para este proyecto, sin fotos ni material de Apple:
+
+| Uso | Archivos | Herramienta |
+|---|---|---|
+| Hero, escenas de iPad y Mac, imagen social | `public/img/hero*.webp`, `public/img/escena-*.webp`, `public/og.jpg` | Gemini (Nano Banana) |
+| Fotos de catálogo (serie de estudio sobre #ECEBE7) | `public/img/productos/*.webp` | ChatGPT (GPT Image) |
+
+Los originales se recortan y comprimen a WebP con `scripts/fichas_fondo.py` (catálogo, 4:5)
+y `scripts/escena.py` (escenas: versión 16:9 y recorte vertical `-p`).
+
 ## Tipografía
 
 Geist y Geist Mono (Vercel), licencia SIL Open Font License 1.1, servidas con `next/font`.

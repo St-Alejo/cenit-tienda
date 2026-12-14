@@ -40,7 +40,7 @@ export function Carrito({ lang }: { lang: Locale }) {
       <ul className="divide-y divide-tinta/10 border-y border-tinta/10" data-testid="lineas-carrito">
         {filas.map(({ l, p, o, c, total: sub }) => (
           <li key={`${l.slug}-${l.color}-${l.opcion}`} className="flex gap-5 py-6">
-            <img src={c.img ?? p.img} alt="" className="size-24 shrink-0 rounded-2xl bg-niebla object-contain p-2" />
+            <img src={c.img ?? p.img} alt="" className="size-24 shrink-0 rounded-2xl bg-niebla object-cover" />
             <div className="flex flex-1 flex-col gap-1">
               <Link href={ruta(lang, "producto", p.slug)} className="font-semibold">
                 {p.nombre}

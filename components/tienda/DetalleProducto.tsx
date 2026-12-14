@@ -41,14 +41,14 @@ export function DetalleProducto({ p, lang }: { p: Producto; lang: Locale }) {
         <Link href={ruta(lang, "catalogo")} className="enlace secundario text-sm">
           ← {t.volver}
         </Link>
-        <div className="relative mt-4 aspect-square overflow-hidden rounded-[2rem] bg-niebla" data-testid="galeria">
+        <div className="relative mt-4 aspect-[4/5] overflow-hidden rounded-[2rem] bg-niebla" data-testid="galeria">
           {galeria.map((src, i) => (
             <img
               key={src}
               src={src}
               alt={i === foto ? `${p.nombre} · ${color.nombre[lang]}` : ""}
               aria-hidden={i !== foto}
-              className={`absolute inset-0 size-full object-contain p-[8%] transition-[opacity,transform] duration-700 ease-[var(--ease-cenit)] ${
+              className={`absolute inset-0 size-full object-cover transition-[opacity,transform] duration-700 ease-[var(--ease-cenit)] ${
                 i === foto ? "opacity-100" : "scale-[0.97] opacity-0"
               }`}
               decoding="async"
@@ -64,9 +64,9 @@ export function DetalleProducto({ p, lang }: { p: Producto; lang: Locale }) {
                 onClick={() => setFoto(i)}
                 aria-label={`${i + 1} / ${galeria.length}`}
                 aria-current={i === foto}
-                className={`size-16 overflow-hidden rounded-xl bg-niebla p-1.5 transition-shadow ${i === foto ? "ring-1 ring-tinta" : ""}`}
+                className={`size-16 overflow-hidden rounded-xl bg-niebla transition-shadow ${i === foto ? "ring-1 ring-tinta" : ""}`}
               >
-                <img src={src} alt="" className="size-full object-contain" />
+                <img src={src} alt="" className="size-full object-cover" />
               </button>
             ))}
           </div>

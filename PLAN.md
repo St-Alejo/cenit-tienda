@@ -107,7 +107,7 @@ galería, variantes (color, capacidad), precio en COP, cuotas y botón WhatsApp,
 - [x] Fase 0: investigación, marca, storyboard
 - [x] Fase 1: proyecto base + repo + Vercel + ScrollSequence
 - [x] Fase 2: renders 3D (iPhone naranja, AirPods, Watch); pendientes: iPhone azul/plata, fotos fijas de catálogo
-- [ ] Fase 3: imágenes IA (ChatGPT, Gemini, Codex)
+- [x] Fase 3: imágenes IA (ChatGPT, Gemini): hero, escenas iPad/Mac, og y 18 fotos de catálogo
 - [ ] Fase 4: landing completa
 - [ ] Fase 5: tienda
 - [ ] Fase 6: calidad

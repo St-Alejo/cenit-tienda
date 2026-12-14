@@ -377,6 +377,14 @@ html:not(.mov) .seq-capa [data-rango] {
   opacity: calc(1 - var(--p, 0) * 2.2);
   translate: 0 calc(var(--p, 0) * -8vh);
 }
+/* En horizontal el titular no debe pisar el teléfono (naranja sobre naranja): la segunda
+   frase parte en dos líneas antes de llegar a la imagen. */
+@media (min-width: 768px) and (orientation: landscape) {
+  .hero-texto h1 {
+    font-size: clamp(3.5rem, 6.6vw, 7.5rem);
+    max-width: 47vw;
+  }
+}
 .hero-scroll {
   position: absolute;
   left: 50%;

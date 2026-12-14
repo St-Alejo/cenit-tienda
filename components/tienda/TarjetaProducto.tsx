@@ -20,7 +20,7 @@ export function TarjetaProducto({ p, lang, prioridad = false }: { p: Producto; l
           alt=""
           loading={prioridad ? "eager" : "lazy"}
           decoding="async"
-          className="absolute inset-0 size-full object-contain p-6 transition-transform duration-[1.2s] ease-[var(--ease-cenit)] group-hover:scale-[1.04]"
+          className="absolute inset-0 size-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-cenit)] group-hover:scale-[1.04]"
         />
         {p.nuevo && <span className="absolute left-4 top-4 rounded-full bg-tinta px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-wider text-hueso">{t.nuevo}</span>}
       </Link>
