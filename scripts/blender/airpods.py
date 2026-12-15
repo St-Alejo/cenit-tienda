@@ -44,20 +44,25 @@ def auricular(nombre, lado, M):
     """Auricular con origen en el centro de la cabeza. lado = -1 izquierdo, +1 derecho."""
     import bpy
 
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.9, segments=64, ring_count=32, location=(0, 0, 0))
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.98, segments=64, ring_count=32, location=(0, 0, 0))
     cabeza = bpy.context.object
     cabeza.scale = (1.0, 0.84, 0.9)
     # Hocico inclinado hacia la almohadilla: le da la forma de gota de la cabeza.
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.56, segments=48, ring_count=24, location=(lado * -0.62, 0.1, 0.1))
     hocico = bpy.context.object
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.27, depth=2.2, vertices=48, location=(lado * 0.1, -0.16, -1.48))
+    # Tallo corto y ovalado (en los Pro mide algo menos que la cabeza), con la punta redondeada.
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.36, depth=1.5, vertices=48, location=(lado * 0.1, -0.18, -1.32))
     tallo = bpy.context.object
-    tallo.scale = (1.0, 0.8, 1.0)
+    tallo.scale = (1.0, 0.74, 1.0)
     tallo.rotation_euler = (math.radians(5), math.radians(lado * -4), 0)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.36, segments=48, ring_count=24, location=(lado * 0.04, -0.2, -2.05))
+    pie = bpy.context.object
+    pie.scale = (1.0, 0.74, 0.55)
     # Unión orgánica con remallado por vóxeles.
     E.activar(cabeza)
     tallo.select_set(True)
     hocico.select_set(True)
+    pie.select_set(True)
     bpy.ops.object.join()
     cuerpo = bpy.context.object
     cuerpo.name = nombre
@@ -83,7 +88,7 @@ def auricular(nombre, lado, M):
     bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=64, ring_count=32, location=(lado * -1.12, 0.16, 0.14))
     punta = bpy.context.object
     punta.name = f"{nombre}-punta"
-    punta.scale = (0.36, 0.66, 0.66)
+    punta.scale = (0.42, 0.72, 0.72)
     punta.rotation_euler = (0, 0, math.radians(lado * 14))
     sub = punta.modifiers.new("S", "SUBSURF")
     sub.levels = sub.render_levels = 2
@@ -92,7 +97,7 @@ def auricular(nombre, lado, M):
     punta.parent = cuerpo
 
     # Rejillas negras: arriba de la cabeza y al pie del tallo.
-    for i, (pos, esc) in enumerate((((lado * 0.42, -0.5, 0.5), (0.2, 0.06, 0.11)), ((lado * 0.12, -0.36, -2.5), (0.14, 0.05, 0.04)))):
+    for i, (pos, esc) in enumerate((((lado * 0.42, -0.5, 0.5), (0.2, 0.06, 0.11)), ((lado * 0.04, -0.2, -2.33), (0.2, 0.15, 0.05)))):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=32, ring_count=16, location=pos)
         rj = bpy.context.object
         rj.name = f"{nombre}-rejilla{i}"
@@ -114,7 +119,7 @@ def estuche(M):
 
     # Huecos para los tallos y nidos para las cabezas.
     for lado in (-1, 1):
-        bpy.ops.mesh.primitive_cylinder_add(radius=0.34, depth=2.6, vertices=48, location=(lado * (X_BUD + 0.1), -0.16, COSTURA - 1.3))
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.42, depth=2.6, vertices=48, location=(lado * (X_BUD + 0.1), -0.18, COSTURA - 1.3))
         c = bpy.context.object
         c.scale = (1, 0.82, 1)
         E.booleano(base, c)

@@ -23,9 +23,9 @@ R_ESQ = 1.18
 
 COLORES = {
     # color base del aluminio anodizado, color de la meseta (más saturado), rugosidad
-    "naranja": ((0.80, 0.30, 0.09), (0.72, 0.24, 0.06), 0.34),
-    "azul": ((0.07, 0.11, 0.22), (0.05, 0.08, 0.17), 0.32),
-    "plata": ((0.80, 0.80, 0.79), (0.74, 0.74, 0.73), 0.30),
+    "naranja": ((0.95, 0.17, 0.018), (0.95, 0.17, 0.018), 0.22),
+    "azul": ((0.04, 0.07, 0.17), (0.04, 0.07, 0.17), 0.22),
+    "plata": ((0.88, 0.88, 0.87), (0.88, 0.88, 0.87), 0.2),
 }
 
 
@@ -137,33 +137,92 @@ def mat_pantalla():
     return m
 
 
+def mat_anodizado(nombre, color, rug, escala=900.0, fuerza=0.015):
+    """Aluminio anodizado: metal teñido con microrrugosidad de granallado (ruido fino en el relieve)."""
+    m = E.principled(nombre, color, rug, 1.0)
+    nt = m.node_tree
+    p = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    ruido = nt.nodes.new("ShaderNodeTexNoise")
+    ruido.inputs["Scale"].default_value = escala
+    ruido.inputs["Detail"].default_value = 2.0
+    relieve = nt.nodes.new("ShaderNodeBump")
+    relieve.inputs["Strength"].default_value = fuerza
+    nt.links.new(ruido.outputs["Fac"], relieve.inputs["Height"])
+    nt.links.new(relieve.outputs["Normal"], p.inputs["Normal"])
+    return m
+
+
+def curva_plana(nombre, pts, escala, res=24):
+    cu = bpy.data.curves.new(nombre, "CURVE")
+    cu.dimensions = "2D"
+    cu.fill_mode = "BOTH"
+    cu.resolution_u = res
+    sp = cu.splines.new("BEZIER")
+    sp.bezier_points.add(len(pts) - 1)
+    for bp, (x, y) in zip(sp.bezier_points, pts):
+        bp.co = (x * escala, y * escala, 0)
+        bp.handle_left_type = bp.handle_right_type = "AUTO"
+    sp.use_cyclic_u = True
+    o = bpy.data.objects.new(nombre, cu)
+    bpy.context.scene.collection.objects.link(o)
+    return o
+
+
+# Silueta del logo en unidades de su ancho (1 = ancho del cuerpo de la manzana).
+LOGO_CUERPO = [(0, 0.05), (-0.2, 0.0), (-0.4, 0.16), (-0.5, 0.43), (-0.45, 0.67), (-0.27, 0.79), (-0.1, 0.775),
+               (0, 0.76), (0.1, 0.775), (0.25, 0.80), (0.40, 0.74), (0.47, 0.69), (0.37, 0.56), (0.35, 0.42),
+               (0.43, 0.28), (0.5, 0.23), (0.42, 0.1), (0.21, 0.0)]
+LOGO_HOJA = [(0.0, 0.83), (0.035, 0.98), (0.12, 1.09), (0.25, 1.15), (0.235, 1.01), (0.15, 0.89)]
+
+
+def logo(nombre, ancho, y, z, mat, raiz):
+    """Logo en la espalda (normal hacia +Y). En la vista trasera +X queda a la izquierda,
+    así que la silueta se refleja en X para que el mordisco quede a la derecha."""
+    piezas = []
+    for parte, pts in (("cuerpo", LOGO_CUERPO), ("hoja", LOGO_HOJA)):
+        o = curva_plana(f"{nombre}-{parte}", [(-x, yy) for x, yy in pts], ancho)
+        o.data.extrude = 0.004
+        o.rotation_euler = (math.radians(-90), 0, 0)
+        o.location = (0, y, z - 0.6 * ancho)
+        o.data.materials.append(mat)
+        o.parent = raiz
+        piezas.append(o)
+    return piezas
+
+
 def construir(color="naranja"):
     E.limpiar()
     E.motor(muestras=128)
     E.mundo("studio_small_03", fuerza=0.55, giro=math.radians(110))
     base, meseta_c, rug = COLORES[color]
+    vidrio = tuple(c * 0.7 for c in base)
     M = {
-        "alu": E.principled("Aluminio", base, rug, 1.0, **{"Anisotropic": 0.25}),
-        "alu_meseta": E.principled("AluMeseta", meseta_c, rug - 0.04, 1.0),
-        "vidrio_tras": E.principled("VidrioTrasero", tuple(c * 0.82 for c in base), 0.42, 0.75, **{"Coat Weight": 0.6, "Coat Roughness": 0.3}),
+        "alu": mat_anodizado("Aluminio", base, rug),
+        "alu_meseta": mat_anodizado("AluMeseta", meseta_c, rug),
+        "alu_pulido": E.principled("AluPulido", base, 0.12, 1.0),
+        # Ventana trasera de vidrio esmerilado (Ceramic Shield), del mismo tono que el aluminio.
+        "vidrio_tras": E.principled("VidrioTrasero", vidrio, 0.42, 0.35, **{"Specular IOR Level": 0.35}),
+        "logo": E.principled("Logo", base, 0.26, 1.0),
         "marco": E.principled("MarcoNegro", (0.005, 0.005, 0.006), 0.2),
-        "lente": E.principled("Lente", (0.003, 0.003, 0.006), 0.02, 0.0, **{"Coat Weight": 1.0, "Thin Film Thickness": 380.0, "Thin Film IOR": 1.4}),
-        "lente_aro": E.principled("AroLente", (0.12, 0.12, 0.13), 0.18, 1.0),
-        "cristal_aro": E.principled("CristalAro", (0.03, 0.03, 0.04), 0.05, 0.0, **{"Coat Weight": 1.0}),
-        "flash": E.principled("Flash", (0.9, 0.82, 0.6), 0.3, 0.0, **{"Transmission Weight": 0.5}),
+        "cristal": E.principled("CristalLente", (0.002, 0.002, 0.003), 0.015, 0.0, **{"Coat Weight": 1.0, "IOR": 1.76}),
+        "barril": E.principled("Barril", (0.035, 0.035, 0.04), 0.35, 1.0),
+        "elemento": E.principled("Elemento", (0.004, 0.004, 0.012), 0.04, 0.0, **{"Thin Film Thickness": 520.0, "Thin Film IOR": 1.38, "Coat Weight": 1.0}),
+        "nucleo": E.principled("Nucleo", (0.002, 0.002, 0.004), 0.02, 0.0, **{"Thin Film Thickness": 300.0, "Thin Film IOR": 1.45}),
+        "flash": E.principled("Flash", (0.92, 0.86, 0.66), 0.45, 0.0, **{"Subsurface Weight": 0.3}),
         "pantalla": mat_pantalla(),
     }
     raiz = E.vacio("Telefono")
 
-    cuerpo = cuerpo_redondeado("Cuerpo", ANCHO, GROSOR, ALTO, R_ESQ, 0.26)
+    # Unibody de aluminio con cantos redondeados.
+    cuerpo = cuerpo_redondeado("Cuerpo", ANCHO, GROSOR, ALTO, R_ESQ, 0.3)
     E.asignar(cuerpo, M["alu"])
     cuerpo.parent = raiz
 
-    # Frente: vidrio negro y pantalla.
+    # Frente: vidrio negro, pantalla y Dynamic Island.
     frente = plano_redondeado("Frente", ANCHO - 0.24, ALTO - 0.24, R_ESQ - 0.1, -GROSOR / 2 - 0.004)
     E.asignar(frente, M["marco"])
     frente.parent = raiz
-    pant = plano_redondeado("Pantalla", ANCHO - 0.56, ALTO - 0.56, R_ESQ - 0.24, -GROSOR / 2 - 0.006)
+    pant = plano_redondeado("Pantalla", ANCHO - 0.5, ALTO - 0.5, R_ESQ - 0.22, -GROSOR / 2 - 0.006)
     E.asignar(pant, M["pantalla"])
     pant.parent = raiz
     isla = plano_redondeado("Isla", 1.95, 0.58, 0.285, -GROSOR / 2 - 0.009, seg=12)
@@ -171,42 +230,55 @@ def construir(color="naranja"):
     E.asignar(isla, M["marco"])
     isla.parent = raiz
 
-    # Espalda: panel de vidrio esmerilado debajo de la meseta.
-    tras = plano_redondeado("Trasera", ANCHO - 0.3, ALTO - 0.3, R_ESQ - 0.12, GROSOR / 2 + 0.003)
-    E.asignar(tras, M["vidrio_tras"])
-    tras.parent = raiz
-
-    # Meseta de cámaras: barra de lado a lado arriba.
-    meseta = cuerpo_redondeado("Meseta", ANCHO - 0.12, 0.24, 3.7, 1.1, 0.1, seg=14)
-    meseta.location = (0, GROSOR / 2 + 0.11, ALTO / 2 - 1.91)
+    # Meseta de cámaras de lado a lado: continúa los costados del unibody.
+    alto_meseta = 4.1
+    zc = ALTO / 2 - alto_meseta / 2
+    # Es la parte alta de un cuerpo igual al del teléfono, cortada en horizontal: arriba sigue las
+    # esquinas del unibody y abajo termina en un borde recto que llega a los dos costados.
+    meseta = cuerpo_redondeado("Meseta", ANCHO + 0.004, 0.5, ALTO + 0.002, R_ESQ, 0.1, seg=18)
+    E.cortar(meseta, ALTO / 2 - alto_meseta, "arriba")
+    bv = meseta.modifiers.new("Canto", "BEVEL")
+    bv.width = 0.05
+    bv.segments = 4
+    bv.limit_method = "ANGLE"
+    meseta.location = (0, GROSOR / 2 - 0.13, 0)
     E.asignar(meseta, M["alu_meseta"])
     meseta.parent = raiz
+    y_meseta = GROSOR / 2 + 0.12
 
-    # Lentes: triángulo a la izquierda (vista trasera) y flash + LiDAR a la derecha.
-    yb = GROSOR / 2 + 0.23
-    zc = ALTO / 2 - 1.91
-    for i, (x, z) in enumerate(((1.95, zc + 0.78), (1.95, zc - 0.78), (0.62, zc))):
-        for nombre, r, prof, mat, dy in (
-            ("aro", 0.72, 0.16, "cristal_aro", 0.0),
-            ("anillo", 0.6, 0.2, "lente_aro", 0.04),
-            ("lente", 0.5, 0.2, "lente", 0.06),
-        ):
-            bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=prof, vertices=96, location=(x, yb + dy, z))
-            c = bpy.context.object
-            c.name = f"Lente{i}-{nombre}"
-            c.rotation_euler = (math.radians(90), 0, 0)
-            bv = c.modifiers.new("B", "BEVEL")
-            bv.width = 0.035 if nombre != "lente" else 0.12
-            bv.segments = 6
-            E.suave(c, 35)
-            E.asignar(c, M[mat])
-            c.parent = raiz
-    for x, z, r, mat in ((-2.0, zc + 0.6, 0.26, "flash"), (-2.0, zc - 0.62, 0.3, "lente")):
-        bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=0.06, vertices=64, location=(x, yb, z), rotation=(math.radians(90), 0, 0))
+    # Ventana de vidrio bajo la meseta, con el logo.
+    z_sup, z_inf = ALTO / 2 - alto_meseta - 0.42, -ALTO / 2 + 0.5
+    ventana = plano_redondeado("Ventana", ANCHO - 0.86, z_sup - z_inf, 0.85, GROSOR / 2 + 0.003)
+    ventana.location.z = (z_sup + z_inf) / 2
+    E.asignar(ventana, M["vidrio_tras"])
+    ventana.parent = raiz
+    logo("Logo", 1.45, GROSOR / 2 + 0.0035, -1.0, M["logo"], raiz)
+
+    # Lentes: triángulo a la izquierda (vista trasera); flash, LiDAR y micrófono a la derecha.
+    def disco(nombre, x, z, r, prof, y0, mat, bisel=0.03, vert=96):
+        bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=prof, vertices=vert, location=(x, y0 + prof / 2, z),
+                                            rotation=(math.radians(90), 0, 0))
         c = bpy.context.object
-        c.name = f"Sensor-{mat}"
-        E.asignar(c, M[mat])
+        c.name = nombre
+        if bisel:
+            bv = c.modifiers.new("B", "BEVEL")
+            bv.width = bisel
+            bv.segments = 5
+            bv.limit_method = "ANGLE"
+        E.suave(c, 35)
+        E.asignar(c, mat)
         c.parent = raiz
+        return c
+
+    for i, (x, z) in enumerate(((1.98, zc + 0.86), (1.98, zc - 0.86), (0.5, zc))):
+        disco(f"L{i}-aro", x, z, 0.80, 0.13, y_meseta - 0.01, M["alu_pulido"], 0.04)
+        disco(f"L{i}-cristal", x, z, 0.72, 0.03, y_meseta + 0.12, M["cristal"], 0.01)
+        disco(f"L{i}-barril", x, z, 0.5, 0.008, y_meseta + 0.15, M["barril"], 0)
+        disco(f"L{i}-elemento", x, z, 0.4, 0.012, y_meseta + 0.152, M["elemento"], 0.006)
+        disco(f"L{i}-nucleo", x, z, 0.17, 0.016, y_meseta + 0.158, M["nucleo"], 0.006)
+    disco("Flash", -1.98, zc + 0.86, 0.36, 0.03, y_meseta, M["flash"], 0.012)
+    disco("LiDAR", -1.98, zc - 0.86, 0.36, 0.03, y_meseta, M["cristal"], 0.012)
+    disco("Micro", -1.98, zc, 0.07, 0.004, y_meseta, M["marco"], 0, 32)
 
     # Botones laterales.
     for nombre, x, z, largo in (
@@ -215,7 +287,7 @@ def construir(color="naranja"):
     ):
         b = E.caja_redondeada(nombre, (0.12, 0.34, largo), 0.05, segmentos=6)
         b.location = (x + (0.05 if x > 0 else -0.05), 0, z)
-        E.asignar(b, M["alu"] if nombre != "ControlCamara" else M["cristal_aro"])
+        E.asignar(b, M["alu"] if nombre != "ControlCamara" else M["cristal"])
         b.parent = raiz
 
     # Luces: contornos largos para que el aluminio dibuje su silueta sobre negro.
@@ -224,6 +296,9 @@ def construir(color="naranja"):
     E.luz_area("Tira D", (24, 8, 6), (0, 0, 0), 6500, (4, 50), color=(0.9, 0.95, 1.0))
     E.luz_area("Contra", (0, 30, 14), (0, 0, 0), 4000, (40, 8))
     E.luz_area("Relleno", (10, -30, -6), (0, 0, 0), 1200, (30, 30))
+    # Recortes traseros: tiras estrechas que dibujan un brillo marcado en los cantos de aluminio.
+    E.luz_area("Recorte I", (-22, 26, 4), (0, 0, 0), 9000, (3, 40), color=(1.0, 0.95, 0.9))
+    E.luz_area("Recorte D", (22, 26, 4), (0, 0, 0), 9000, (3, 40), color=(0.92, 0.96, 1.0))
     cam = E.camara((0, -62, 4), (0, 0, 0), focal=85)
     animar(raiz, cam)
     return raiz
@@ -258,6 +333,10 @@ def animar(raiz, cam):
         E.clave(cam, f, location=pc)
         E.clave(mira, f, location=pm)
     E.suavizar_claves([raiz, cam, mira])
+    # Profundidad de campo leve, enfocada en el punto que mira la cámara.
+    cam.data.dof.use_dof = True
+    cam.data.dof.focus_object = mira
+    cam.data.dof.aperture_fstop = 4.0
 
 
 def variante(v):
