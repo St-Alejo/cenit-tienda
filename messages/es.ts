@@ -46,7 +46,7 @@ export const es = {
       { valor: "31", unidad: "h", texto: "de video" },
     ],
     colores: "Color",
-    poster: "iPhone 17 Pro girando: frente, perfil y meseta de tres cámaras",
+    poster: "iPhone 17 Pro girando: tres cuartos, perfil y meseta de tres cámaras",
     cta: "Ver iPhone 17 Pro",
   },
   airpods: {

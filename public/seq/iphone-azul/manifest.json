@@ -4,15 +4,15 @@
  "fondo": "#0A0A0B",
  "l": {
   "dir": "l",
-  "total": 180,
+  "total": 84,
   "ancho": 1600,
   "alto": 900
  },
  "p": {
   "dir": "p",
-  "total": 180,
+  "total": 84,
   "ancho": 720,
   "alto": 1080
  },
- "total": 180
+ "total": 84
 }

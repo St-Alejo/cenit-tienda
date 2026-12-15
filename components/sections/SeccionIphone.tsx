@@ -6,8 +6,8 @@ import { getDict, ruta, type Locale } from "@/lib/i18n";
 import { porSlug } from "@/lib/productos";
 import { ScrollSecuencia } from "@/components/motion/ScrollSecuencia";
 
-/** Clip v3: frente → perfil (~58 %) → espalda en 3/4 (~78 %) → acercamiento a las cámaras. */
-const RANGOS = ["0.03,0.38", "0.38,0.64", "0.64,0.85", "0.85,0.99"];
+/** Clip v3 desde el 3/4 limpio: perfil (~36 %) → espalda en 3/4 (~64 %) → acercamiento a las cámaras. */
+const RANGOS = ["0.03,0.3", "0.3,0.5", "0.5,0.78", "0.78,0.99"];
 /** Lado de cada ficha: la 03 va a la derecha porque el primer plano de las lentes cae a la izquierda. */
 const LADOS = ["iphone-paso-i", "iphone-paso-d", "iphone-paso-d", "iphone-paso-i"];
 

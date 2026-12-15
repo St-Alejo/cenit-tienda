@@ -48,7 +48,7 @@ export const en: typeof es = {
       { valor: "31", unidad: "h", texto: "of video" },
     ],
     colores: "Colour",
-    poster: "iPhone 17 Pro turning: front, profile and the three-camera plateau",
+    poster: "iPhone 17 Pro turning: three-quarter view, profile and the three-camera plateau",
     cta: "See iPhone 17 Pro",
   },
   airpods: {

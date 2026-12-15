@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { esperarFotograma, irA, vigilarErrores } from "./utiles";
 
 const SECUENCIAS = [
-  { id: "seq-iphone", total: 180 },
+  { id: "seq-iphone", total: 84 },
   { id: "seq-airpods", total: 160 },
   { id: "seq-watch", total: 160 },
 ];
@@ -66,7 +66,7 @@ test.describe("landing", () => {
     // Clic real (sin force): falla si el lienzo tapa las muestras.
     await selector.locator("label").nth(1).click();
     await expect(seq).toHaveAttribute("data-secuencia", /iphone-azul/);
-    await esperarFotograma(page, "seq-iphone", (n) => n > 40);
+    await esperarFotograma(page, "seq-iphone", (n) => n > 20);
   });
 
   test("las fichas del Watch saltan a cada correa", async ({ page }) => {
