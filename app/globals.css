@@ -340,6 +340,21 @@ html:not(.mov) .seq-capa [data-rango] {
 .mov .hero {
   height: 135vh;
 }
+/* La sección del iPhone sube 20vh antes y se desliza sobre el hero como un telón: su teléfono
+   entra pegado al borde, así entre los dos no quedan más de ~17vh de negro. */
+.mov .hero + .seq {
+  z-index: 1;
+  margin-top: -20vh;
+}
+/* Borde suave del telón: el teléfono del hero se funde en vez de cortarse en seco. */
+.mov .hero + .seq::before {
+  content: "";
+  position: absolute;
+  inset: -12vh 0 auto;
+  height: 12vh;
+  background: linear-gradient(transparent, #0a0a0b);
+  pointer-events: none;
+}
 .hero-escena {
   position: relative;
   min-height: 100svh;
