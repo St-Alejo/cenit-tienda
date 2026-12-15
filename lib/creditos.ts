@@ -4,41 +4,42 @@
  * CC BY-SA se publican con la misma licencia. Detalle en CREDITOS.md.
  */
 /** ia: la correa se cambió con IA sobre la foto real; el reloj no se tocó. */
-/** logo: solo el logo se realzó con IA (la luz de tienda lo borraba); el resto es la foto real. */
-export type Credito = { autor: string; licencia: string; licenciaUrl: string; fuente: string; ia?: boolean; logo?: boolean };
+/** limpia: foto real de un teléfono en la mano; la IA quitó la mano y la etiqueta de seguridad. */
+export type Credito = { autor: string; licencia: string; licenciaUrl: string; fuente: string; ia?: boolean; limpia?: boolean };
 
 export const CREDITOS: Record<string, Credito> = {
   "/img/productos/iphone-17-pro-naranja.webp": {
-    autor: "Ahmad Ali Karim",
+    autor: "AzureSaturn",
     licencia: "CC0",
     licenciaUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    fuente: "https://commons.wikimedia.org/wiki/File:Cosmic_Orange_iPhone_17_Pro_Max.jpg",
-    logo: true,
+    fuente: "https://commons.wikimedia.org/wiki/File:IPhone_17_Pro_Max_(Cosmic_Orange)_-_Backside.jpg",
+    limpia: true,
   },
   "/img/productos/iphone-17-pro-azul.webp": {
-    autor: "Ahmad Ali Karim",
-    licencia: "CC0",
-    licenciaUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    fuente: "https://commons.wikimedia.org/wiki/File:Deep_Blue_iPhone_17_Pro_Max.jpg",
+    autor: "茅野ふたば",
+    licencia: "CC BY-SA 4.0",
+    licenciaUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    fuente: "https://commons.wikimedia.org/wiki/File:IPhone_17_Pro.jpg",
   },
   "/img/productos/iphone-17-pro-plata.webp": {
-    autor: "Ahmad Ali Karim",
-    licencia: "CC0",
-    licenciaUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    fuente: "https://commons.wikimedia.org/wiki/File:Silver_iPhone_17_Pro_Max.jpg",
-    logo: true,
+    autor: "茅野ふたば",
+    licencia: "CC BY-SA 4.0",
+    licenciaUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    fuente: "https://commons.wikimedia.org/wiki/File:IPhone_17_Pro_Max.jpg",
   },
   "/img/productos/iphone-17.webp": {
-    autor: "Ahmad Ali Karim",
+    autor: "AzureSaturn",
     licencia: "CC0",
     licenciaUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    fuente: "https://commons.wikimedia.org/wiki/File:Sage_iPhone_17.jpg",
+    fuente: "https://commons.wikimedia.org/wiki/File:IPhone_17_(Lavender)_-_Backside.jpg",
+    limpia: true,
   },
   "/img/productos/iphone-air.webp": {
-    autor: "Ahmad Ali Karim",
-    licencia: "CC0",
-    licenciaUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    fuente: "https://commons.wikimedia.org/wiki/File:Sky_Blue_iPhone_Air.jpg",
+    autor: "茅野ふたば",
+    licencia: "CC BY-SA 4.0",
+    licenciaUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    fuente: "https://commons.wikimedia.org/wiki/File:IPhone_Air_backside.jpg",
+    limpia: true,
   },
   "/img/productos/airpods-pro-3.webp": {
     autor: "Auggie G",

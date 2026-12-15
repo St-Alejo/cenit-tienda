@@ -30,6 +30,7 @@ ap.add_argument("--sangrado", type=float, default=None, help="corta el producto 
 ap.add_argument("--completar", type=float, default=None, help="alto/ancho real del producto: rehace la parte que tapa el soporte (teléfonos de exhibición)")
 ap.add_argument("--completar-desde", type=float, default=0.9, help="fracción del alto visible donde empieza lo que tapa el soporte")
 ap.add_argument("--mascara", default=None, help="guarda la máscara para revisarla")
+ap.add_argument("--telefono", action="store_true", help="teléfono de frente sobre un soporte más ancho que él: el contorno sale del propio teléfono (lados de la parte sin soporte, borde de abajo medido en la foto, esquinas de abajo en espejo de las de arriba); el contenido es la foto tal cual")
 a = ap.parse_args()
 
 im = Image.open(a.orig)
@@ -54,6 +55,44 @@ if a.corte_abajo is not None:
     al[c:, :] = 0
     ys, xs = np.where(al > 40); top, bot, izq, der = ys.min(), ys.max(), xs.min(), xs.max()
 rgba.putalpha(Image.fromarray(al.clip(0, 255).astype(np.uint8)))
+if a.telefono:
+    # Lados: rectas ajustadas al borde del teléfono en el tramo 15-45 % del alto, donde solo hay teléfono.
+    alto_v = bot - top
+    filas = np.arange(int(top + alto_v * 0.15), int(top + alto_v * 0.45))
+    li = np.array([np.argmax(al[y] > 128) for y in filas])
+    ld = np.array([al.shape[1] - 1 - np.argmax(al[y, ::-1] > 128) for y in filas])
+    pi, pd = np.polyfit(filas, li, 1), np.polyfit(filas, ld, 1)
+    ancho_t = float(np.median(ld - li))
+    # Borde de abajo: el salto de oscuro (marco) a claro (soporte) más fuerte en la franja central.
+    gris = np.asarray(im.convert("L")).astype(np.float32)
+    cx = int((np.polyval(pi, top + alto_v * 0.5) + np.polyval(pd, top + alto_v * 0.5)) / 2)
+    franja = gris[:, cx - int(ancho_t * 0.3):cx + int(ancho_t * 0.3)].mean(axis=1)
+    desde = int(top + ancho_t * 1.6)                     # un teléfono mide más de 1,6 veces su ancho
+    salto = franja[desde + 3:] - franja[desde:-3]
+    fondo_y = desde + int(np.argmax(salto)) + 1
+    # Esquinas de abajo: perfil de las de arriba, en espejo.
+    tapa = int(ancho_t * 0.2)
+    nuevo = np.zeros_like(al)
+    nuevo[top:fondo_y + 1] = 0
+    xs_ = np.arange(al.shape[1])[None, :]
+    for y in range(top, fondo_y + 1):
+        xi, xd = np.polyval(pi, y), np.polyval(pd, y)
+        fila = np.clip(np.minimum(xs_[0] - xi + 1, xd - xs_[0] + 1), 0, 1) * 255
+        d = fondo_y - y
+        if d < tapa:                                     # esquina: mismo hueco lateral que arriba
+            arriba = al[top + d]
+            hi = np.argmax(arriba > 128) - np.polyval(pi, top + d)
+            hd = np.polyval(pd, top + d) - (al.shape[1] - 1 - np.argmax(arriba[::-1] > 128))
+            fila = np.clip(np.minimum(xs_[0] - (xi + hi) + 1, (xd - hd) - xs_[0] + 1), 0, 1) * 255
+            if arriba.max() <= 128: fila[:] = 0
+        nuevo[y] = fila
+    # Esquinas de arriba: el recorte de rembg (forma real). Del resto manda el contorno, que deja
+    # fuera cualquier resto del soporte que asome por los lados.
+    nuevo[top:top + tapa] = np.minimum(al[top:top + tapa], nuevo[top:top + tapa])
+    al = nuevo
+    ys, xs = np.where(al > 40); top, bot, izq, der = ys.min(), ys.max(), xs.min(), xs.max()
+    print("telefono: ancho", round(ancho_t), "alto", fondo_y - top, "proporcion", round((fondo_y - top) / ancho_t, 3))
+    rgba.putalpha(Image.fromarray(al.clip(0, 255).astype(np.uint8)))
 if a.mascara: rgba.getchannel("A").save(a.mascara)
 if a.borrar:
     for z in a.borrar:

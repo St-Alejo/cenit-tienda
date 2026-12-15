@@ -128,7 +128,7 @@ export const es = {
     fotoDe: "Foto:",
     fotoAdaptada: "recortada sobre fondo liso",
     fotoCorrea: "correa recreada con IA sobre la foto real",
-    fotoLogo: "logo realzado con IA; el resto es la foto real",
+    fotoLimpia: "mano y etiqueta de la tienda quitadas con IA",
     color: "Color",
     opcion: "Opción",
     capacidad: "Capacidad",

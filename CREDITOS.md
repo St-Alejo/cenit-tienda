@@ -76,11 +76,11 @@ misma licencia. El crédito se muestra en cada ficha de producto (`lib/creditos.
 
 | Ficha (`public/img/productos/`) | Foto original | Autor | Licencia | Notas |
 |---|---|---|---|---|
-| iphone-17-pro-naranja.webp | [Cosmic Orange iPhone 17 Pro Max.jpg](https://commons.wikimedia.org/wiki/File:Cosmic_Orange_iPhone_17_Pro_Max.jpg) | Ahmad Ali Karim | CC0 | foto de un 17 Pro Max: mismo diseño que el 17 Pro. **Retocada:** logo realzado |
-| iphone-17-pro-azul.webp | [Deep Blue iPhone 17 Pro Max.jpg](https://commons.wikimedia.org/wiki/File:Deep_Blue_iPhone_17_Pro_Max.jpg) | Ahmad Ali Karim | CC0 | ídem (17 Pro Max) |
-| iphone-17-pro-plata.webp | [Silver iPhone 17 Pro Max.jpg](https://commons.wikimedia.org/wiki/File:Silver_iPhone_17_Pro_Max.jpg) | Ahmad Ali Karim | CC0 | ídem (17 Pro Max). **Retocada:** logo realzado |
-| iphone-17.webp | [Sage iPhone 17.jpg](https://commons.wikimedia.org/wiki/File:Sage_iPhone_17.jpg) | Ahmad Ali Karim | CC0 |  |
-| iphone-air.webp | [Sky Blue iPhone Air.jpg](https://commons.wikimedia.org/wiki/File:Sky_Blue_iPhone_Air.jpg) | Ahmad Ali Karim | CC0 |  |
+| iphone-17-pro-naranja.webp | [IPhone 17 Pro Max (Cosmic Orange) - Backside.jpg](https://commons.wikimedia.org/wiki/File:IPhone_17_Pro_Max_(Cosmic_Orange)_-_Backside.jpg) | AzureSaturn | CC0 | foto de un 17 Pro Max (mismo diseño que el 17 Pro) en la mano. **Retocada con IA:** se quitaron la mano, los dedos y la etiqueta de seguridad; color devuelto al de la foto |
+| iphone-17-pro-azul.webp | [IPhone 17 Pro.jpg](https://commons.wikimedia.org/wiki/File:IPhone_17_Pro.jpg) | 茅野ふたば | CC BY-SA 4.0 | foto completa sobre el soporte de tienda; el contorno de abajo se recorta siguiendo el propio teléfono. La ficha se publica con la misma licencia |
+| iphone-17-pro-plata.webp | [IPhone 17 Pro Max.jpg](https://commons.wikimedia.org/wiki/File:IPhone_17_Pro_Max.jpg) | 茅野ふたば | CC BY-SA 4.0 | ídem (17 Pro Max). Misma licencia |
+| iphone-17.webp | [IPhone 17 (Lavender) - Backside.jpg](https://commons.wikimedia.org/wiki/File:IPhone_17_(Lavender)_-_Backside.jpg) | AzureSaturn | CC0 | en la mano. **Retocada con IA:** mano, dedos y etiqueta de seguridad quitados; color devuelto al de la foto |
+| iphone-air.webp | [IPhone Air backside.jpg](https://commons.wikimedia.org/wiki/File:IPhone_Air_backside.jpg) | 茅野ふたば | CC BY-SA 4.0 | en la mano. **Retocada con IA:** mano y dedos quitados; color devuelto al de la foto. Misma licencia |
 | airpods-pro-3.webp | [AirPods Pro 3 with case.jpg](https://commons.wikimedia.org/wiki/File:AirPods_Pro_3_with_case.jpg) | Auggie G | CC BY 3.0 | original pequeño (695 px): ampliado ×1,6 con un enfoque leve |
 | airpods-4.webp | [AirPods 4 ANC and case.jpg](https://commons.wikimedia.org/wiki/File:AirPods_4_ANC_and_case.jpg) | SimplyPops | CC0 |  |
 | watch-series-11.webp | [Apple Watch Series 10.png](https://commons.wikimedia.org/wiki/File:Apple_Watch_Series_10.png) | KK IN HK | Public domain | foto de un Series 10 (mismo diseño de caja que el Series 11); se usa el reloj de la derecha |
@@ -92,12 +92,13 @@ misma licencia. El crédito se muestra en cada ficha de producto (`lib/creditos.
 | watch-tejida.webp | la misma de watch-series-11 | KK IN HK (foto) | Dominio público | correa cambiada con IA (Codex imagegen): solo se reemplazó la zona de la correa; caja, pantalla y corona idénticas píxel a píxel a la foto |
 | watch-milanesa.webp | ídem | ídem | Dominio público | ídem, malla milanesa plateada |
 
-Ronda 6: los teléfonos (17 Pro, 17, Air) ya no se cortan por abajo. El soporte de exhibición
-tapaba el tramo inferior; se corta por encima de él y ese tramo se rehace con el propio teléfono
-(estirando la franja lisa de la espalda que queda justo encima y copiando en espejo la curva de
-las esquinas de arriba), con el alto de las proporciones reales. En el 17 Pro naranja y plata la
-luz de tienda borraba el logo: solo el logo se realzó con IA (Codex imagegen) y se mezcló al 60 %
-con la foto para que se vea como en la azul; ningún píxel fuera del logo cambió.
+Ronda 7: los teléfonos (17 Pro, 17, Air) se cambiaron por fotos donde el teléfono sale entero. Las
+anteriores (Ahmad Ali Karim) tenían el tramo de abajo tapado por el soporte de exhibición; la ronda 6
+lo rehizo estirando la espalda y se veía falso, así que se descartaron. El azul y el plata son fotos
+completas sobre un soporte más ancho que el teléfono: el recorte sigue el contorno del propio
+teléfono (`foto_producto.py --telefono`), sin añadir píxeles. El naranja, el 17 y el Air son fotos
+del teléfono en la mano: Codex imagegen quitó la mano, los dedos y la etiqueta de seguridad, y
+`scripts/mezcla_limpieza.py` devolvió el color al de la foto original (la IA lo saturaba).
 
 No hay fotos libres del Series 10/11 con correa tejida ni con malla milanesa: esas dos variantes
 son la foto real con la correa editada por IA, verificada contra la foto (diferencia 0 en la caja).

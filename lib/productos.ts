@@ -73,7 +73,7 @@ export const productos: Producto[] = [
     },
     img: "/img/productos/iphone-17.webp",
     galeria: ["/img/productos/iphone-17.webp"],
-    colores: [c("salvia", "#A9B79A", "Salvia", "Sage"), c("lavanda", "#C9B9DD", "Lavanda", "Lavender"), c("negro", "#222225", "Negro", "Black"), c("blanco", "#F2F1EE", "Blanco", "White")],
+    colores: [c("lavanda", "#C9B9DD", "Lavanda", "Lavender"), c("salvia", "#A9B79A", "Salvia", "Sage"), c("negro", "#222225", "Negro", "Black"), c("blanco", "#F2F1EE", "Blanco", "White")],
     opciones: [gb(256, 4499000), gb(512, 5499000)],
     specs: {
       es: [["Pantalla", "6,3 in, 120 Hz"], ["Chip", "A19"], ["Cámaras", "Fusión 48 MP + ultra gran angular 48 MP"], ["Batería", "Hasta 30 h de video"]],

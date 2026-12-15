@@ -85,7 +85,7 @@ export function DetalleProducto({ p, lang }: { p: Producto; lang: Locale }) {
             </a>
             {credito.licencia.startsWith("CC BY") && ` · ${t.fotoAdaptada}`}
             {credito.ia && ` · ${t.fotoCorrea}`}
-            {credito.logo && ` · ${t.fotoLogo}`}
+            {credito.limpia && ` · ${t.fotoLimpia}`}
           </p>
         )}
       </div>
