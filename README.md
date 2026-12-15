@@ -31,7 +31,7 @@
   | WhatsApp | `#0E7A40` |
 - **Tipografías:** Geist (títulos y texto) / Geist Mono (cejas y datos)
 - **Decisiones clave:**
-  - Secuencias renderizadas en Blender Cycles con la GPU local. Son modelos procedurales, con la iluminación de estudio y el fondo empatados con la página.
+  - Secuencias renderizadas en Blender Cycles con la GPU local. Son modelos procedurales ajustados en la v2 a las proporciones reales (meseta de cámaras de lado a lado del iPhone 17 Pro, ventana de vidrio esmerilado con logo, AirPods Pro de tallo corto), con estudio de luz suave más recortes traseros y el fondo empatado con la página.
   - Fotos de escena y de catálogo generadas con IA.
   - Fondos que alternan entre oscuro y claro, con la barra de navegación cambiando de tema en cada sección.
 
@@ -43,7 +43,7 @@
 - i18n nativo (diccionarios en `messages/`) · Playwright · axe-core · Lighthouse · Vercel
 
 ## Funcionalidades
-- **Hero:** titular por líneas con máscara y teléfono con parallax.
+- **Hero:** clip en bucle de 8 s renderizado en Blender (el iPhone gira y pasa de naranja a azul y a plata), en WebM VP9 y MP4 H.264, horizontal y vertical. El póster WebP es la imagen LCP y el video se pide tras la carga; con movimiento reducido o ahorro de datos queda el póster. El titular entra por líneas encima.
 - **Tres películas con scroll:**
 
   | Secuencia | Fotogramas |
@@ -97,7 +97,7 @@ npm run dev
 
 Pruebas: `npm run build && npx playwright test` (levanta `next start` en el puerto 3027).
 
-Los renders se regeneran con `scripts/blender/` y se convierten a WebP con `python scripts/frames.py <nombre> <fondo>`.
+Los renders se regeneran con `scripts/blender/` y se convierten a WebP con `python scripts/frames.py <nombre> <fondo>`. El clip del hero sale de `scripts/blender/hero.py --render l|p` y se codifica con `python scripts/video_hero.py`. No se usaron créditos de Higgsfield.
 
 ## Capturas
 | Móvil | Escritorio |

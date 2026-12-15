@@ -17,8 +17,12 @@ curl.exe -L -o assets/hdri/studio_small_09.hdr https://dl.polyhaven.org/file/ph-
 
 Los modelos del iPhone, los AirPods y el Apple Watch se construyen por código en
 `scripts/blender/*.py` (geometría procedural, sin mallas de terceros) y se renderizan en
-Cycles. Son interpretaciones de estudio para una tienda ficticia; no usan archivos,
-imágenes ni texturas de Apple.
+Cycles. La v2 los ajusta a las proporciones reales de cada producto (meseta de cámaras del
+iPhone 17 Pro, ventana de vidrio trasera, logo, tallo corto de los AirPods Pro) para mostrarlos
+tal como se venden; no usan archivos, imágenes ni texturas de Apple.
+
+El clip del hero (`public/video/hero*`, `public/img/hero*.webp`) sale de `scripts/blender/hero.py`:
+un render propio en bucle, codificado con `scripts/video_hero.py`.
 
 ## Fotografía generada con IA
 
@@ -26,7 +30,7 @@ Imágenes creadas para este proyecto, sin fotos ni material de Apple:
 
 | Uso | Archivos | Herramienta |
 |---|---|---|
-| Hero, escenas de iPad y Mac, imagen social | `public/img/hero*.webp`, `public/img/escena-*.webp`, `public/og.jpg` | Gemini (Nano Banana) |
+| Escenas de iPad y Mac, imagen social | `public/img/escena-*.webp`, `public/og.jpg` | Gemini (Nano Banana) |
 | Fotos de catálogo (serie de estudio sobre #ECEBE7) | `public/img/productos/*.webp` | ChatGPT (GPT Image) |
 
 Los originales se recortan y comprimen a WebP con `scripts/fichas_fondo.py` (catálogo, 4:5)

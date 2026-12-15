@@ -23,6 +23,20 @@ test.describe("landing", () => {
     expect(errores).toEqual([]);
   });
 
+  test("el clip del hero se reproduce en bucle sobre el póster", async ({ page, browserName }) => {
+    test.skip(browserName !== "chromium", "WebKit de Playwright en Windows no reproduce video");
+    await page.goto("/es");
+    const video = page.getByTestId("hero-video");
+    await expect(video).toHaveAttribute("loop", "");
+    await expect
+      .poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused && v.readyState >= 2 && v.currentTime > 0), { timeout: 15_000 })
+      .toBe(true);
+    // El video elegido corresponde a la orientación de la pantalla.
+    const src = await video.evaluate((v: HTMLVideoElement) => v.currentSrc);
+    const vertical = await page.evaluate(() => matchMedia("(max-width: 767px), (orientation: portrait)").matches);
+    expect(src).toMatch(vertical ? /hero-p\.webm$/ : /hero\.webm$/);
+  });
+
   test("las secuencias avanzan con el scroll y retroceden al volver", async ({ page }) => {
     const errores = vigilarErrores(page);
     await page.goto("/es");
@@ -117,6 +131,11 @@ test.describe("movimiento reducido", () => {
     await page.goto("/es");
     await expect(page.locator("html")).not.toHaveClass(/\bmov\b/);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    // El clip del hero no se descarga: queda el póster fijo.
+    await page.waitForLoadState("load");
+    await page.waitForTimeout(1500);
+    expect(await page.getByTestId("hero-video").locator("source").count()).toBe(0);
+    await expect(page.locator(".hero-img")).toBeVisible();
     // Las secuencias no se fijan: su altura es la de su contenido, no cientos de vh.
     const alto = await page.getByTestId("seq-iphone").evaluate((e) => e.getBoundingClientRect().height);
     const pantalla = page.viewportSize()!.height;
