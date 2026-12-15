@@ -27,6 +27,7 @@ export function SeccionIphone({ lang, colores }: { lang: Locale; colores: string
       tema="oscuro"
       fondo="#0A0A0B"
       alt={t.iphone.poster}
+      prioridad
     >
       <div className="seq-capa">
         <header className="contenedor seq-cabeza paso" data-rango="0,0.13" data-sale="">

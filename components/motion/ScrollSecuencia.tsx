@@ -17,6 +17,8 @@ interface Props {
   tema?: "claro" | "oscuro";
   fondo: string;
   alt: string;
+  /** Primera secuencia tras el hero: el póster carga sin diferir para que nunca se vea el fondo vacío. */
+  prioridad?: boolean;
   /** Variante activa (p. ej. color). Si cambia, se carga esa secuencia y se cruza. */
   variante?: string;
   variantes?: Variante[];
@@ -50,6 +52,7 @@ export function ScrollSecuencia({
   tema = "oscuro",
   fondo,
   alt,
+  prioridad = false,
   variante,
   variantes,
   className = "",
@@ -191,7 +194,7 @@ export function ScrollSecuencia({
         <div className="seq-escena">
           <picture>
             <source media="(max-width: 767px), (orientation: portrait)" srcSet={`${base}/poster-p.webp`} />
-            <img src={`${base}/poster.webp`} alt={alt} className="seq-poster seq-poster-inicio" decoding="async" loading="lazy" />
+            <img src={`${base}/poster.webp`} alt={alt} className="seq-poster seq-poster-inicio" decoding="async" loading={prioridad ? "eager" : "lazy"} />
           </picture>
           <picture>
             <source media="(max-width: 767px), (orientation: portrait)" srcSet={`${base}/final-p.webp`} />

@@ -338,7 +338,7 @@ html:not(.mov) .seq-capa [data-rango] {
   position: relative;
 }
 .mov .hero {
-  height: 170vh;
+  height: 135vh;
 }
 .hero-escena {
   position: relative;
@@ -364,16 +364,32 @@ html:not(.mov) .seq-capa [data-rango] {
   scale: calc(1 + var(--p, 0) * 0.6);
   opacity: calc(1 - var(--p, 0) * 0.6);
 }
-.hero-img {
+/* Medio del hero: póster (LCP) y clip en bucle encima, con la misma escala al hacer scroll. */
+.hero-medio {
+  position: absolute;
+  inset: 0;
+  transform-origin: 74% 50%;
+  scale: calc(1 + var(--p, 0) * 0.3);
+  translate: 0 calc(var(--p, 0) * -4vh);
+}
+.hero-img,
+.hero-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 72% 50%;
-  transform-origin: 70% 55%;
-  scale: calc(1 + var(--p, 0) * 0.35);
-  translate: 0 calc(var(--p, 0) * -4vh);
+  object-position: 50% 50%;
+}
+.hero-video {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.hero-medio[data-video] .hero-video {
+  opacity: 1;
+}
+html:not(.mov) .hero-video {
+  display: none;
 }
 .hero-texto {
   position: relative;
@@ -402,9 +418,12 @@ html:not(.mov) .seq-capa [data-rango] {
   .hero-escena {
     align-items: end;
   }
-  .hero-img {
-    object-position: 50% 30%;
-    transform-origin: 50% 35%;
+  .hero-img,
+  .hero-video {
+    object-position: 50% 0%;
+  }
+  .hero-medio {
+    transform-origin: 50% 30%;
   }
   .hero-texto {
     padding-bottom: 3.5rem;

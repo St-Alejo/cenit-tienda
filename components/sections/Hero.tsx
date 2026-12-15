@@ -4,6 +4,7 @@ import { formatoCOP } from "@/lib/precio";
 import { porSlug, precioDesde } from "@/lib/productos";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
 import { Progreso } from "@/components/motion/Progreso";
+import { HeroVideo } from "@/components/motion/HeroVideo";
 
 export function Hero({ lang }: { lang: Locale }) {
   const t = getDict(lang);
@@ -12,10 +13,7 @@ export function Hero({ lang }: { lang: Locale }) {
     <Progreso as="section" modo="pin" className="hero oscuro relative" data-tema="oscuro" data-testid="hero">
       <div className="hero-escena">
         <div className="hero-halo" aria-hidden="true" />
-        <picture>
-          <source media="(max-width: 767px), (orientation: portrait)" srcSet="/img/hero-p.webp" />
-          <img src="/img/hero.webp" alt={t.hero.alt} className="hero-img" fetchPriority="high" decoding="async" />
-        </picture>
+        <HeroVideo alt={t.hero.alt} />
         <div className="contenedor hero-texto">
           <p className="t-eyebrow text-ceniza revela" style={{ ["--i" as string]: 0 }}>
             {t.hero.eyebrow}
