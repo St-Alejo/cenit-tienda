@@ -18,7 +18,8 @@ curl.exe -L -o assets/hdri/studio_small_09.hdr https://dl.polyhaven.org/file/ph-
 Los modelos del iPhone, los AirPods y el Apple Watch se construyen por código en
 `scripts/blender/*.py` (geometría procedural, sin mallas de terceros) y se renderizan en
 Cycles. La v2 los ajusta a las proporciones reales de cada producto (meseta de cámaras del
-iPhone 17 Pro, ventana de vidrio trasera, logo, tallo corto de los AirPods Pro) para mostrarlos
+iPhone 17 Pro, ventana de vidrio trasera, logo, tallo corto de los AirPods Pro; caja de aluminio,
+corona estriada, bisel negro y conectores de correa del Watch) para mostrarlos
 tal como se venden; no usan archivos, imágenes ni texturas de Apple.
 
 El clip del hero (`public/video/hero*`, `public/img/hero*.webp`) sale de `scripts/blender/hero.py`:

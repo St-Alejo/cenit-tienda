@@ -24,7 +24,7 @@ export const en: typeof es = {
     whatsapp: "WhatsApp",
   },
   hero: {
-    eyebrow: "Authorised reseller · Bogotá and Medellín",
+    eyebrow: "Independent store · Bogotá & Medellín",
     titulo: ["What you want,", "at its highest point."],
     texto: "Genuine, under warranty and delivered within 24 hours. We advise you on WhatsApp before, during and after you buy.",
     ctaCatalogo: "Browse the catalog",

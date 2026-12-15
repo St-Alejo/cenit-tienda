@@ -1,6 +1,6 @@
 # Cénit — tienda de productos Apple en Colombia (proyecto 27)
 
-Negocio ficticio para el portafolio. Revendedor autorizado ficticio de iPhone, AirPods, Apple
+Negocio ficticio para el portafolio. Tienda independiente ficticia de iPhone, AirPods, Apple
 Watch, iPad y Mac, con tiendas en Bogotá y Medellín y entrega en todo el país.
 
 ## Marca

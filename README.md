@@ -31,7 +31,7 @@
   | WhatsApp | `#0E7A40` |
 - **Tipografías:** Geist (títulos y texto) / Geist Mono (cejas y datos)
 - **Decisiones clave:**
-  - Secuencias renderizadas en Blender Cycles con la GPU local. Son modelos procedurales ajustados en la v2 a las proporciones reales (meseta de cámaras de lado a lado del iPhone 17 Pro, ventana de vidrio esmerilado con logo, AirPods Pro de tallo corto), con estudio de luz suave más recortes traseros y el fondo empatado con la página.
+  - Secuencias renderizadas en Blender Cycles con la GPU local. Son modelos procedurales ajustados en la v2 a las proporciones reales (meseta de cámaras de lado a lado del iPhone 17 Pro, ventana de vidrio esmerilado con logo, AirPods Pro de tallo corto, Watch de aluminio con corona estriada, bisel negro y correas con conector y pasador), con estudio de luz suave más recortes traseros y el fondo empatado con la página.
   - Fotos de escena y de catálogo generadas con IA.
   - Fondos que alternan entre oscuro y claro, con la barra de navegación cambiando de tema en cada sección.
 

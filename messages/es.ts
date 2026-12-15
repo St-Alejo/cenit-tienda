@@ -22,7 +22,7 @@ export const es = {
     whatsapp: "WhatsApp",
   },
   hero: {
-    eyebrow: "Revendedor autorizado · Bogotá y Medellín",
+    eyebrow: "Tienda independiente · Bogotá y Medellín",
     titulo: ["Lo que quieres,", "en su punto más alto."],
     texto: "Originales, con garantía y entrega en 24 horas. Te asesoramos por WhatsApp antes, durante y después de la compra.",
     ctaCatalogo: "Ver catálogo",
