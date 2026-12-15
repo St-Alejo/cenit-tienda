@@ -25,6 +25,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from clip_frames import hex_rgb, procesar  # noqa: E402
+from quitar_ovalo import quitar_seguido  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 FONDO = "0A0A0B"
@@ -101,6 +102,9 @@ def main():
         i0 = INICIO
         seq = (n[i0:pn] + a[pa:] + a[pa:-1][::-1][:-1] + p[pp:i0 - 1:-1] + p[i0 + 1:pp] + n[pn:i0:-1])
         print(f"bucle: {len(seq)} fotogramas, {len(seq) / FPS:.1f} s")
+        # La IA dibujó una pieza ovalada en el canto del botón de acción y el volumen: fuera.
+        seq, tocados, _ = quitar_seguido(seq)
+        print(f"pieza ovalada quitada en {len(tocados)} fotogramas")
         out = Path(tmp) / "hero"
         out.mkdir()
         for k, im in enumerate(seq):
