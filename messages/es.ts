@@ -125,6 +125,9 @@ export const es = {
     categorias: { iphone: "iPhone", airpods: "AirPods", watch: "Apple Watch", ipad: "iPad", mac: "Mac" },
   },
   producto: {
+    fotoDe: "Foto:",
+    fotoAdaptada: "recortada sobre fondo liso",
+    fotoCorrea: "correa recreada con IA sobre la foto real",
     color: "Color",
     opcion: "Opción",
     capacidad: "Capacidad",
@@ -154,7 +157,7 @@ export const es = {
     lema: "Lo que quieres, en su punto más alto.",
     legal:
       "Cénit es un negocio ficticio creado para un portafolio. iPhone, AirPods, Apple Watch, iPad y Mac son marcas de Apple Inc.; Cénit no tiene relación con Apple.",
-    hecho: "Renders 3D propios hechos en Blender.",
+    hecho: "Fotos de producto de Wikimedia Commons; créditos en cada ficha.",
     derechos: "© 2026 Cénit",
     columnas: { tienda: "Tienda", ayuda: "Ayuda", visita: "Visítanos" },
     ayuda: ["Envíos y entregas", "Garantía", "Cuotas sin interés", "Plan retoma"],

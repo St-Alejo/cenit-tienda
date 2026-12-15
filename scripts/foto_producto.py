@@ -1,0 +1,92 @@
+"""Foto real -> ficha de tienda: recorta el producto con rembg (sin retocarlo), lo centra en un lienzo
+4:5 con el fondo de la tienda y una sombra de contacto suave, y lo guarda en WebP.
+
+Uso: python scripts/foto_producto.py <original> <salida.webp> [--recorte x0,y0,x1,y1] [--alto 0.78]
+     [--modelo isnet-general-use] [--sin-base] [--gira 0]
+- --recorte: zona del original (fracciones 0-1) antes de recortar el fondo.
+- --sin-base: borra lo que sobresale por debajo del producto (soportes de tienda).
+"""
+import argparse, io
+from PIL import ImageOps
+import numpy as np
+from PIL import Image, ImageFilter
+from rembg import remove, new_session
+
+FONDO = (236, 235, 231)  # --color-niebla
+W, H = 1000, 1250
+
+ap = argparse.ArgumentParser()
+ap.add_argument("orig"); ap.add_argument("salida")
+ap.add_argument("--recorte", default="0,0,1,1")
+ap.add_argument("--alto", type=float, default=0.74)
+ap.add_argument("--ancho", type=float, default=0.80)
+ap.add_argument("--modelo", default="isnet-general-use")
+ap.add_argument("--corte-abajo", type=float, default=None, help="fracción del alto del producto a partir de la cual se borra (soporte)")
+ap.add_argument("--gira", type=float, default=0)
+ap.add_argument("--borrar", action="append", default=[], help="x0,y0,x1,y1 en fracciones de la caja del producto: zona sin producto (cables, soportes) que se vacía")
+ap.add_argument("--quita-soporte", action="store_true")
+ap.add_argument("--piezas", type=float, default=0.08, help="conserva piezas con al menos esta fracción del tamaño de la mayor")
+ap.add_argument("--sangrado", type=float, default=None, help="corta el producto a esta fracción de su alto y lo apoya en el borde inferior (oculta soportes de tienda)")
+ap.add_argument("--mascara", default=None, help="guarda la máscara para revisarla")
+a = ap.parse_args()
+
+im = Image.open(a.orig)
+im = ImageOps.exif_transpose(im).convert("RGB")
+if a.gira: im = im.rotate(a.gira, expand=True, resample=Image.BICUBIC)
+x0, y0, x1, y1 = map(float, a.recorte.split(","))
+im = im.crop((int(x0 * im.width), int(y0 * im.height), int(x1 * im.width), int(y1 * im.height)))
+if max(im.size) > 2400: im.thumbnail((2400, 2400), Image.LANCZOS)
+rgba = remove(im, session=new_session(a.modelo), post_process_mask=True)
+al = np.asarray(rgba.getchannel("A")).astype(np.float32)
+# Solo las piezas grandes: fuera motas sueltas y restos del fondo.
+from scipy import ndimage
+lab, n = ndimage.label(al > 40)
+if n > 1:
+    tam = ndimage.sum(np.ones_like(al), lab, range(1, n + 1))
+    keep = [i + 1 for i, t in enumerate(tam) if t >= tam.max() * a.piezas]
+    al = al * np.isin(lab, keep)
+ys, xs = np.where(al > 40)
+top, bot, izq, der = ys.min(), ys.max(), xs.min(), xs.max()
+if a.corte_abajo is not None:
+    c = int(top + (bot - top) * a.corte_abajo)
+    al[c:, :] = 0
+    ys, xs = np.where(al > 40); top, bot, izq, der = ys.min(), ys.max(), xs.min(), xs.max()
+rgba.putalpha(Image.fromarray(al.clip(0, 255).astype(np.uint8)))
+if a.mascara: rgba.getchannel("A").save(a.mascara)
+if a.borrar:
+    for z in a.borrar:
+        bx0, by0, bx1, by1 = map(float, z.split(","))
+        bw, bh = der - izq, bot - top
+        al[int(top + by0 * bh):int(top + by1 * bh) + 1, int(izq + bx0 * bw):int(izq + bx1 * bw) + 1] = 0
+    ys, xs = np.where(al > 40); top, bot, izq, der = ys.min(), ys.max(), xs.min(), xs.max()
+    rgba.putalpha(Image.fromarray(al.clip(0, 255).astype(np.uint8)))
+if a.quita_soporte:
+    # El soporte de exhibición es más estrecho que el producto: el producto acaba en la última fila
+    # que aún tiene al menos el 60 % del ancho máximo.
+    anchos = (al > 40).sum(axis=1)
+    filas = np.where(anchos >= anchos.max() * 0.6)[0]
+    bot = int(filas.max())
+    al[bot + 1:, :] = 0
+    rgba.putalpha(Image.fromarray(al.clip(0, 255).astype(np.uint8)))
+if a.sangrado is not None:
+    bot = int(top + (bot - top) * a.sangrado)
+prod = rgba.crop((izq, top, der + 1, bot + 1))
+k = min(W * a.ancho / prod.width, H * a.alto / prod.height)
+prod = prod.resize((max(1, round(prod.width * k)), max(1, round(prod.height * k))), Image.LANCZOS)
+if k > 1:  # ampliada: un enfoque leve devuelve el detalle que pierde el reescalado
+    rgb = prod.convert("RGB").filter(ImageFilter.UnsharpMask(radius=1.6, percent=60, threshold=2)); rgb.putalpha(prod.getchannel("A")); prod = rgb
+lienzo = Image.new("RGB", (W, H), FONDO)
+px, py = (W - prod.width) // 2, int((H - prod.height) * 0.48)
+if a.sangrado is not None:
+    py = H - prod.height
+# sombra de contacto: elipse difusa bajo la base
+sombra = Image.new("L", (W, H), 0)
+from PIL import ImageDraw
+d = ImageDraw.Draw(sombra)
+d.ellipse((px + prod.width * 0.12, py + prod.height - 14, px + prod.width * 0.88, py + prod.height + 18), fill=120)
+sombra = sombra.filter(ImageFilter.GaussianBlur(18))
+if a.sangrado is None:
+    lienzo.paste(Image.new("RGB", (W, H), (160, 158, 152)), (0, 0), sombra)
+lienzo.paste(prod, (px, py), prod)
+lienzo.save(a.salida, "WEBP", quality=86, method=6)
+print(a.salida, prod.size, f"x{k:.2f}")

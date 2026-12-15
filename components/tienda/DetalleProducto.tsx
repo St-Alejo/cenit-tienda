@@ -6,6 +6,7 @@ import { getDict, ruta, type Locale } from "@/lib/i18n";
 import { agregar } from "@/lib/carrito";
 import { cuota, formatoCOP } from "@/lib/precio";
 import type { Producto } from "@/lib/productos";
+import { CREDITOS } from "@/lib/creditos";
 import { enlaceWhatsApp, plantilla } from "@/lib/whatsapp";
 
 export function DetalleProducto({ p, lang }: { p: Producto; lang: Locale }) {
@@ -25,6 +26,7 @@ export function DetalleProducto({ p, lang }: { p: Producto; lang: Locale }) {
   }, [p]);
 
   const galeria = Array.from(new Set([color.img ?? p.img, ...p.galeria]));
+  const credito = CREDITOS[galeria[foto] ?? ""];
   const variante = [p.colores.length > 1 ? color.nombre[lang] : null, p.opciones.length > 1 ? opcion.etiqueta : null].filter(Boolean).join(" · ");
   const mensaje = plantilla(t.mensaje, { producto: p.nombre, variante: variante || p.opciones[0].etiqueta, precio: formatoCOP(opcion.precio, lang) });
   const etiquetaOpcion = p.opciones.some((o) => o.gb > 0) ? t.capacidad : t.opcion;
@@ -70,6 +72,20 @@ export function DetalleProducto({ p, lang }: { p: Producto; lang: Locale }) {
               </button>
             ))}
           </div>
+        )}
+        {credito && (
+          <p className="secundario mt-3 text-xs" data-testid="credito-foto">
+            {t.fotoDe}{" "}
+            <a href={credito.fuente} target="_blank" rel="noopener noreferrer" className="enlace">
+              {credito.autor}
+            </a>{" "}
+            · Wikimedia Commons ·{" "}
+            <a href={credito.licenciaUrl} target="_blank" rel="noopener noreferrer license" className="enlace">
+              {credito.licencia}
+            </a>
+            {credito.licencia.startsWith("CC BY") && ` · ${t.fotoAdaptada}`}
+            {credito.ia && ` · ${t.fotoCorrea}`}
+          </p>
         )}
       </div>
 

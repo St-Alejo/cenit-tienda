@@ -127,6 +127,9 @@ export const en: typeof es = {
     categorias: { iphone: "iPhone", airpods: "AirPods", watch: "Apple Watch", ipad: "iPad", mac: "Mac" },
   },
   producto: {
+    fotoDe: "Photo:",
+    fotoAdaptada: "cut out onto a plain background",
+    fotoCorrea: "band recreated with AI over the real photo",
     color: "Colour",
     opcion: "Option",
     capacidad: "Storage",
@@ -156,7 +159,7 @@ export const en: typeof es = {
     lema: "What you want, at its highest point.",
     legal:
       "Cénit is a fictional business created for a portfolio. iPhone, AirPods, Apple Watch, iPad and Mac are trademarks of Apple Inc.; Cénit is not affiliated with Apple.",
-    hecho: "Original 3D renders made in Blender.",
+    hecho: "Product photos from Wikimedia Commons; credits on each product page.",
     derechos: "© 2026 Cénit",
     columnas: { tienda: "Shop", ayuda: "Help", visita: "Visit us" },
     ayuda: ["Shipping & delivery", "Warranty", "Interest-free payments", "Trade-in"],

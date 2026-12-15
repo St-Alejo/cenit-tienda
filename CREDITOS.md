@@ -32,7 +32,7 @@ Imágenes creadas para este proyecto, sin fotos ni material de Apple:
 | Uso | Archivos | Herramienta |
 |---|---|---|
 | Escenas de iPad y Mac, imagen social | `public/img/escena-*.webp`, `public/og.jpg` | Gemini (Nano Banana) |
-| Fotos de catálogo (serie de estudio sobre #ECEBE7) | `public/img/productos/*.webp` | ChatGPT (GPT Image) |
+| Fotos de catálogo (hasta la v2; en la v3 se sustituyen por fotos reales, ver abajo) | `public/img/productos/*.webp` | ChatGPT (GPT Image) |
 
 Los originales se recortan y comprimen a WebP con `scripts/fichas_fondo.py` (catálogo, 4:5)
 y `scripts/escena.py` (escenas: versión 16:9 y recorte vertical `-p`).
@@ -65,6 +65,39 @@ el camino B.
 ## Tipografía
 
 Geist y Geist Mono (Vercel), licencia SIL Open Font License 1.1, servidas con `next/font`.
+
+## Fotos de producto de la tienda (v3)
+
+Fotos reales de Wikimedia Commons con licencia libre (uso comercial permitido). Proceso: recorte del
+fondo con rembg (isnet / birefnet, en local), producto centrado en una ficha 4:5 con el fondo de la
+tienda y una sombra de contacto. El producto no se retoca. En los teléfonos de exhibición el soporte
+queda fuera del borde inferior de la ficha. Las adaptaciones de fotos CC BY-SA se publican con la
+misma licencia. El crédito se muestra en cada ficha de producto (`lib/creditos.ts`).
+
+| Ficha (`public/img/productos/`) | Foto original | Autor | Licencia | Notas |
+|---|---|---|---|---|
+| iphone-17-pro-naranja.webp | [Cosmic Orange iPhone 17 Pro Max.jpg](https://commons.wikimedia.org/wiki/File:Cosmic_Orange_iPhone_17_Pro_Max.jpg) | Ahmad Ali Karim | CC0 | foto de un 17 Pro Max: mismo diseño que el 17 Pro |
+| iphone-17-pro-azul.webp | [Deep Blue iPhone 17 Pro Max.jpg](https://commons.wikimedia.org/wiki/File:Deep_Blue_iPhone_17_Pro_Max.jpg) | Ahmad Ali Karim | CC0 | ídem (17 Pro Max) |
+| iphone-17-pro-plata.webp | [Silver iPhone 17 Pro Max.jpg](https://commons.wikimedia.org/wiki/File:Silver_iPhone_17_Pro_Max.jpg) | Ahmad Ali Karim | CC0 | ídem (17 Pro Max) |
+| iphone-17.webp | [Sage iPhone 17.jpg](https://commons.wikimedia.org/wiki/File:Sage_iPhone_17.jpg) | Ahmad Ali Karim | CC0 |  |
+| iphone-air.webp | [Sky Blue iPhone Air.jpg](https://commons.wikimedia.org/wiki/File:Sky_Blue_iPhone_Air.jpg) | Ahmad Ali Karim | CC0 |  |
+| airpods-pro-3.webp | [AirPods Pro 3 with case.jpg](https://commons.wikimedia.org/wiki/File:AirPods_Pro_3_with_case.jpg) | Auggie G | CC BY 3.0 | original pequeño (695 px): ampliado ×1,6 con un enfoque leve |
+| airpods-4.webp | [AirPods 4 ANC and case.jpg](https://commons.wikimedia.org/wiki/File:AirPods_4_ANC_and_case.jpg) | SimplyPops | CC0 |  |
+| watch-series-11.webp | [Apple Watch Series 10.png](https://commons.wikimedia.org/wiki/File:Apple_Watch_Series_10.png) | KK IN HK | Public domain | foto de un Series 10 (mismo diseño de caja que el Series 11); se usa el reloj de la derecha |
+| watch-ultra-3.webp | [Apple Watch Ultra Series 3 Natural Titanium Case.jpg](https://commons.wikimedia.org/wiki/File:Apple_Watch_Ultra_Series_3_Natural_Titanium_Case.jpg) | Genetichazzard | CC BY-SA 4.0 |  |
+| ipad-air.webp | [IPad Air 11-inch (M3).jpg](https://commons.wikimedia.org/wiki/File:IPad_Air_11-inch_(M3).jpg) | 茅野ふたば | CC BY-SA 4.0 | miniatura de 2560 px |
+| ipad-pro.webp | [Apple iPad Pro 11-inch 2026-08-09 M5-powered 01.jpg](https://commons.wikimedia.org/wiki/File:Apple_iPad_Pro_11-inch_2026-08-09_M5-powered_01.jpg) | P1898 | CC BY 4.0 | bajado como miniatura de 1280 px (Commons limitó las descargas del original); el soporte transparente que tapaba el borde inferior se rellenó con el mismo borde de la foto |
+| macbook-air.webp | [MacBook Air (13-inch, M4, Silver).jpg](https://commons.wikimedia.org/wiki/File:MacBook_Air_(13-inch,_M4,_Silver).jpg) | AzureSaturn | CC0 | miniatura de 2560 px; se vaciaron a mano un cable y una barra de exhibición que no son producto |
+| macbook-pro.webp | [MacBook Pro (14-inch, M5, Space Black).jpg](https://commons.wikimedia.org/wiki/File:MacBook_Pro_(14-inch,_M5,_Space_Black).jpg) | AzureSaturn | CC0 | miniatura de 2560 px; se vació a mano el cable de seguridad |
+| watch-tejida.webp | la misma de watch-series-11 | KK IN HK (foto) | Dominio público | correa cambiada con IA (Codex imagegen): solo se reemplazó la zona de la correa; caja, pantalla y corona idénticas píxel a píxel a la foto |
+| watch-milanesa.webp | ídem | ídem | Dominio público | ídem, malla milanesa plateada |
+
+No hay fotos libres del Series 10/11 con correa tejida ni con malla milanesa: esas dos variantes
+son la foto real con la correa editada por IA, verificada contra la foto (diferencia 0 en la caja).
+
+Descartadas: «2025-10-24 AirPods Pro 3 im Case.jpg» (lleva un correo grabado en el estuche) y las
+renders generadas con IA de la v2 (espalda y perfil del 17 Pro, AirPods Pro abiertos), que tenían
+detalles inventados (espalda sin logo, cámaras mal puestas).
 
 ## Aviso
 

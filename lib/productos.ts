@@ -48,7 +48,7 @@ export const productos: Producto[] = [
       en: "The toughest Pro yet, with an edge-to-edge camera plateau, 8x optical zoom and all-day battery. We hand it over activated, with your data moved across if you ask.",
     },
     img: "/img/productos/iphone-17-pro-naranja.webp",
-    galeria: ["/img/productos/iphone-17-pro-naranja.webp", "/img/productos/iphone-17-pro-espalda.webp", "/img/productos/iphone-17-pro-perfil.webp"],
+    galeria: ["/img/productos/iphone-17-pro-naranja.webp", "/img/productos/iphone-17-pro-azul.webp", "/img/productos/iphone-17-pro-plata.webp"],
     colores: [
       c("naranja", "#C8511F", "Naranja cósmico", "Cosmic orange", "/img/productos/iphone-17-pro-naranja.webp"),
       c("azul", "#1E2A44", "Azul profundo", "Deep blue", "/img/productos/iphone-17-pro-azul.webp"),
@@ -109,7 +109,7 @@ export const productos: Producto[] = [
       en: "Active noise cancellation twice as effective, heart-rate sensing and up to 8 h of listening per charge. USB‑C case with a speaker to find it.",
     },
     img: "/img/productos/airpods-pro-3.webp",
-    galeria: ["/img/productos/airpods-pro-3.webp", "/img/productos/airpods-pro-3-abierto.webp"],
+    galeria: ["/img/productos/airpods-pro-3.webp"],
     colores: [c("blanco", "#F4F4F2", "Blanco", "White")],
     opciones: [{ id: "unico", etiqueta: "Estuche USB‑C", gb: 0, precio: 1399000 }],
     specs: {
