@@ -31,7 +31,7 @@ export function SeccionIphone({ lang, colores }: { lang: Locale; colores: string
       prioridad
     >
       <div className="seq-capa">
-        <header className="contenedor seq-cabeza paso" data-rango="0,0.13" data-sale="">
+        <header className="contenedor seq-cabeza paso" data-rango="-1,0.13" data-sale="">
           <p className="t-eyebrow text-cenit">{t.iphone.eyebrow}</p>
           <h2 className="t-h1 mt-4 max-w-[14ch] md:max-w-[8ch]">{t.iphone.titulo}</h2>
         </header>

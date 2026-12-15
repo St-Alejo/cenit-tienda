@@ -358,10 +358,6 @@ html:not(.mov) .seq-capa [data-rango] {
   .mov .hero + .seq {
     margin-top: -38vh;
   }
-  /* El titular queda justo en el camino del telón: se atenúa despacio y el telón lo tapa. */
-  .mov .hero-texto {
-    opacity: calc(1.2 - var(--p, 0) * 1.2);
-  }
 }
 .hero-escena {
   position: relative;
@@ -419,7 +415,9 @@ html:not(.mov) .hero-video {
   z-index: 1;
   padding-top: 6rem;
   padding-bottom: 4rem;
-  opacity: calc(1 - var(--p, 0) * 2.2);
+  /* Se atenúa despacio y el telón del iPhone lo tapa: así nunca queda solo el negro entre los dos,
+     aunque el clip del hero pase por el canto del teléfono. */
+  opacity: calc(1.2 - var(--p, 0) * 1.2);
   translate: 0 calc(var(--p, 0) * -8vh);
 }
 /* En horizontal el titular no debe pisar el teléfono (naranja sobre naranja): la segunda
