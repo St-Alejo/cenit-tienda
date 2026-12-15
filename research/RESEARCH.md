@@ -69,3 +69,18 @@ Recorrido con Playwright + Chrome local a 1440×900, rueda de 450 px cada 350 ms
 - Para la tienda **no se generan productos Apple con IA** (deformaría la forma y los logos).
   Los productos salen de Blender. La IA hace fondos, texturas, escenas de estilo de vida (manos,
   escritorios, calles de Bogotá/Medellín) y capas de atmósfera.
+
+## Comparación con el resultado (fase 6)
+
+Hoja local `research/capturas/comparacion.jpg` (no se publica): apple.com a la izquierda, Cénit a la derecha.
+
+- **Ritmo de scroll:** igual en lo esencial. Las tres secuencias se fijan y avanzan en ambos sentidos. Los rótulos entran por tramos del recorrido. El titular de cada sección sube detrás de una máscara.
+- **Lo que hacemos distinto:**
+  - Selector de color que cambia la película completa del iPhone (naranja, azul y plata).
+  - Fichas del Watch que saltan a cada correa.
+  - Cierre de marca: el punto de «cénit» llena la pantalla.
+- **Donde Apple sigue por delante:**
+  - Microdetalle de los modelos: la rejilla y los orificios de los AirPods, la textura de las correas.
+  - Vídeo intercalado entre las secuencias.
+  - Los renders de Cénit son modelos procedurales en Cycles, limpios pero con menos detalle fino.
+- **Peso:** las secuencias de Cénit pesan de 0,8 a 3,4 MB en escritorio y de 0,5 a 1,7 MB en móvil. Cada una empieza a descargarse cuando está a 1,5 pantallas.

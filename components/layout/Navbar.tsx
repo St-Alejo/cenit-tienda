@@ -98,7 +98,7 @@ export function Navbar({ lang }: { lang: Locale }) {
           href={traducirRuta(path, otroIdioma(lang))}
           hrefLang={otroIdioma(lang)}
           lang={otroIdioma(lang)}
-          className="hidden font-mono text-xs tracking-wider opacity-70 hover:opacity-100 sm:block"
+          className="hidden font-mono text-xs tracking-wider opacity-85 hover:opacity-100 sm:block"
           aria-label={t.nav.idioma}
           data-testid="cambio-idioma"
         >

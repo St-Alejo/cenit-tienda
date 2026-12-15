@@ -262,7 +262,8 @@ html:not(.mov) .seq-poster-inicio {
   pointer-events: none;
 }
 .mov .seq-capa a,
-.mov .seq-capa button {
+.mov .seq-capa button,
+.mov .seq-capa label {
   pointer-events: auto;
 }
 html:not(.mov) .seq-capa {

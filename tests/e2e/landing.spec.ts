@@ -49,6 +49,7 @@ test.describe("landing", () => {
     await irA(page, "seq-iphone", 0.4);
     const seq = page.getByTestId("seq-iphone");
     await expect(seq).toHaveAttribute("data-secuencia", /iphone-naranja/);
+    // Clic real (sin force): falla si el lienzo tapa las muestras.
     await selector.locator("label").nth(1).click();
     await expect(seq).toHaveAttribute("data-secuencia", /iphone-azul/);
     await esperarFotograma(page, "seq-iphone", (n) => n > 40);

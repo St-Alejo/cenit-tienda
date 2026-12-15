@@ -9,6 +9,8 @@ test.describe("accesibilidad (axe)", () => {
   for (const ruta of RUTAS) {
     test(`sin fallos graves en ${ruta}`, async ({ page }) => {
       await page.goto(`${ruta}?estatico=1`);
+      // La barra cambia de tema con una transición de color: se mide cuando ha terminado.
+      await page.waitForTimeout(1200);
       const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
       const graves = r.violations
         .filter((v) => v.impact === "serious" || v.impact === "critical")
