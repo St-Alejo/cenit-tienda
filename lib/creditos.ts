@@ -8,33 +8,33 @@
 export type Credito = { autor: string; licencia: string; licenciaUrl: string; fuente: string; ia?: boolean; limpia?: boolean };
 
 export const CREDITOS: Record<string, Credito> = {
-  "/img/productos/iphone-17-pro-naranja.webp": {
+  "/img/productos/iphone-17-pro-naranja-v7.webp": {
     autor: "AzureSaturn",
     licencia: "CC0",
     licenciaUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
     fuente: "https://commons.wikimedia.org/wiki/File:IPhone_17_Pro_Max_(Cosmic_Orange)_-_Backside.jpg",
     limpia: true,
   },
-  "/img/productos/iphone-17-pro-azul.webp": {
+  "/img/productos/iphone-17-pro-azul-v7.webp": {
     autor: "茅野ふたば",
     licencia: "CC BY-SA 4.0",
     licenciaUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     fuente: "https://commons.wikimedia.org/wiki/File:IPhone_17_Pro.jpg",
   },
-  "/img/productos/iphone-17-pro-plata.webp": {
+  "/img/productos/iphone-17-pro-plata-v7.webp": {
     autor: "茅野ふたば",
     licencia: "CC BY-SA 4.0",
     licenciaUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     fuente: "https://commons.wikimedia.org/wiki/File:IPhone_17_Pro_Max.jpg",
   },
-  "/img/productos/iphone-17.webp": {
+  "/img/productos/iphone-17-v7.webp": {
     autor: "AzureSaturn",
     licencia: "CC0",
     licenciaUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
     fuente: "https://commons.wikimedia.org/wiki/File:IPhone_17_(Lavender)_-_Backside.jpg",
     limpia: true,
   },
-  "/img/productos/iphone-air.webp": {
+  "/img/productos/iphone-air-v7.webp": {
     autor: "茅野ふたば",
     licencia: "CC BY-SA 4.0",
     licenciaUrl: "https://creativecommons.org/licenses/by-sa/4.0",
