@@ -214,13 +214,9 @@ body {
   height: 100%;
   object-fit: cover;
 }
-.seq-lienzo {
-  opacity: 0;
-  transition: opacity 0.6s;
-}
-.seq[data-listo] .seq-lienzo {
-  opacity: 1;
-}
+/* El lienzo va encima del póster y se ve siempre: vacío es transparente y deja ver el póster, y el
+   primer fotograma se pinta en el mismo paso en que el póster se oculta. Sin transición de opacidad,
+   que en una pestaña sin pintar se queda en 0 y deja la pantalla en negro. */
 .seq[data-listo] .seq-poster {
   visibility: hidden;
 }
