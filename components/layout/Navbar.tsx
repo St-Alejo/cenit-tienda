@@ -62,12 +62,13 @@ export function Navbar({ lang }: { lang: Locale }) {
   }, [abierto]);
 
   const inicio = ruta(lang, "inicio");
+  const catalogo = ruta(lang, "catalogo");
   const enlaces = [
+    { href: catalogo, texto: t.nav.catalogo },
     { href: `${inicio}#iphone`, texto: t.nav.iphone },
     { href: `${inicio}#airpods`, texto: t.nav.airpods },
     { href: `${inicio}#watch`, texto: t.nav.watch },
     { href: `${inicio}#ipad-mac`, texto: t.nav.ipadMac },
-    { href: ruta(lang, "catalogo"), texto: t.nav.catalogo },
   ];
   const oscuro = tema === "oscuro" || abierto;
 
@@ -87,12 +88,24 @@ export function Navbar({ lang }: { lang: Locale }) {
         <ul className="hidden items-center gap-7 text-[0.84rem] lg:flex">
           {enlaces.map((e) => (
             <li key={e.href}>
-              <Link href={e.href} className="enlace opacity-80 transition-opacity hover:opacity-100">
+              <Link
+                href={e.href}
+                className={`enlace transition-opacity hover:opacity-100 ${e.href === catalogo ? "font-medium" : "opacity-80"}`}
+                data-testid={e.href === catalogo ? "nav-catalogo" : undefined}
+              >
                 {e.texto}
               </Link>
             </li>
           ))}
         </ul>
+        {/* En móvil y tableta el catálogo queda a la vista, sin abrir el menú. */}
+        <Link
+          href={catalogo}
+          className="rounded-full border border-current/25 px-3 py-1 text-[0.8rem] font-medium lg:hidden"
+          data-testid="nav-catalogo-movil"
+        >
+          {t.nav.catalogo}
+        </Link>
         {/* Navegación completa: el <html> cambia de idioma y el script de cabecera debe volver a correr. */}
         <a
           href={traducirRuta(path, otroIdioma(lang))}

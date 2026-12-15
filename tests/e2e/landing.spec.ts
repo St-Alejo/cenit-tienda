@@ -145,3 +145,22 @@ test.describe("movimiento reducido", () => {
     expect(errores).toEqual([]);
   });
 });
+
+test.describe("menú: catálogo a la vista", () => {
+  for (const [lang, texto, ruta] of [
+    ["es", "Catálogo", /\/es\/catalogo$/],
+    ["en", "Catalog", /\/en\/catalog(o)?$/],
+  ] as const) {
+    test(`enlace visible sin abrir el menú (${lang})`, async ({ page, viewport }) => {
+      await page.goto(`/${lang}`);
+      const enlace = page
+        .getByTestId(viewport && viewport.width >= 1024 ? "nav-catalogo" : "nav-catalogo-movil");
+      await expect(enlace).toBeVisible();
+      await expect(enlace).toHaveText(texto);
+      await expect(page.getByTestId("menu-movil")).toBeHidden();
+      await enlace.click();
+      await expect(page).toHaveURL(ruta);
+      await expect(page.getByTestId("tarjeta-producto").first()).toBeVisible();
+    });
+  }
+});
