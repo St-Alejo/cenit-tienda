@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getDict, ruta, type Locale } from "@/lib/i18n";
 import { productos } from "@/lib/productos";
 import { TarjetaProducto } from "@/components/tienda/TarjetaProducto";
+import { Titular } from "@/components/motion/Titular";
 
 export function Destacados({ lang }: { lang: Locale }) {
   const t = getDict(lang);
@@ -11,9 +12,9 @@ export function Destacados({ lang }: { lang: Locale }) {
       <div className="contenedor flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="t-eyebrow text-cenit-hondo revela">{t.destacados.eyebrow}</p>
-          <h2 className="t-h2 mt-4 revela" style={{ ["--i" as string]: 1 }}>
+          <Titular className="t-h2 mt-4" i={1}>
             {t.destacados.titulo}
-          </h2>
+          </Titular>
         </div>
         <Link href={ruta(lang, "catalogo")} className="enlace text-sm font-medium text-cenit-hondo">
           {t.destacados.verTodo} →

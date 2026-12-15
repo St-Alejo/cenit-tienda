@@ -2,13 +2,16 @@ import { getDict, type Locale } from "@/lib/i18n";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
 import { Progreso } from "@/components/motion/Progreso";
 
-/** Cierre: el punto naranja del logo crece hasta llenar el fondo; luego el CTA de WhatsApp. */
+/** Cierre: la palabra «cénit» y su punto naranja, que crece hasta llenar el fondo; luego el CTA de WhatsApp. */
 export function Cierre({ lang }: { lang: Locale }) {
   const t = getDict(lang);
   return (
     <Progreso as="section" modo="pin" className="cierre oscuro" data-tema="oscuro" data-testid="cierre">
       <div className="cierre-pin">
-        <span className="cierre-punto" aria-hidden="true" />
+        <div className="cierre-marca" aria-hidden="true">
+          <span className="cierre-palabra">cénit</span>
+          <span className="cierre-punto" />
+        </div>
         <div className="cierre-texto contenedor">
           <h2 className="t-h1 max-w-[16ch]">{t.cierre.titulo}</h2>
           <p className="t-lead mt-5 max-w-[42ch] text-tinta/80">{t.cierre.texto}</p>
@@ -31,7 +34,7 @@ export function Cierre({ lang }: { lang: Locale }) {
             {t.cierre.tiendas.map((s) => (
               <li key={s.ciudad} className="border-t border-tinta/20 pt-3">
                 <span className="font-semibold">{s.ciudad}</span>
-                <span className="mt-1 block text-tinta/70">{s.direccion}</span>
+                <span className="mt-1 block text-tinta/85">{s.direccion}</span>
               </li>
             ))}
           </ul>

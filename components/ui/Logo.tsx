@@ -1,7 +1,7 @@
 /** Logotipo «cénit»: palabra en minúsculas con el punto naranja suspendido (el cénit). */
 export function Logo({ className = "", conPunto = true }: { className?: string; conPunto?: boolean }) {
   return (
-    <span className={`relative inline-flex items-baseline font-semibold tracking-[-0.045em] ${className}`} aria-label="Cénit">
+    <span className={`relative inline-flex items-baseline font-semibold tracking-[-0.045em] ${className}`} role="img" aria-label="Cénit">
       <span aria-hidden="true">cénit</span>
       {conPunto && (
         <span

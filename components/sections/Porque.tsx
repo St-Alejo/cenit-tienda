@@ -1,4 +1,5 @@
 import { getDict, type Locale } from "@/lib/i18n";
+import { Titular } from "@/components/motion/Titular";
 
 const ICONOS = [
   // escudo, cuotas, intercambio, entrega
@@ -14,9 +15,9 @@ export function Porque({ lang }: { lang: Locale }) {
     <section className="bg-niebla py-24 md:py-32" data-tema="claro" data-testid="porque">
       <div className="contenedor">
         <p className="t-eyebrow text-cenit-hondo revela">{t.porque.eyebrow}</p>
-        <h2 className="t-h2 mt-4 max-w-[20ch] revela" style={{ ["--i" as string]: 1 }}>
+        <Titular className="t-h2 mt-4 max-w-[20ch]" i={1}>
           {t.porque.titulo}
-        </h2>
+        </Titular>
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {t.porque.items.map((it, i) => (
             <li

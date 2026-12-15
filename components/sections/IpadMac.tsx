@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getDict, ruta, type Locale } from "@/lib/i18n";
 import { Progreso } from "@/components/motion/Progreso";
+import { Titular } from "@/components/motion/Titular";
 
 /** iPad y Mac: dos escenas de estilo de vida con escala al fijarse y parallax de capas. */
 export function IpadMac({ lang }: { lang: Locale }) {
@@ -13,9 +14,9 @@ export function IpadMac({ lang }: { lang: Locale }) {
     <section id="ipad-mac" data-tema="claro" className="bg-hueso py-24 md:py-36" data-testid="ipad-mac">
       <header className="contenedor">
         <p className="t-eyebrow text-cenit-hondo revela">{t.ipadMac.eyebrow}</p>
-        <h2 className="t-h1 mt-4 max-w-[16ch] revela" style={{ ["--i" as string]: 1 }}>
+        <Titular className="t-h1 mt-4 max-w-[16ch]" i={1}>
           {t.ipadMac.titulo}
-        </h2>
+        </Titular>
       </header>
       <div className="mt-14 flex flex-col gap-6 md:mt-20">
         {escenas.map((e) => (

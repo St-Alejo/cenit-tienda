@@ -24,8 +24,8 @@ Watch, iPad y Mac, con tiendas en Bogotá y Medellín y entrega en todo el país
 | `grafito` | `#6B6A66` | texto secundario sobre claro | 5,2:1 sobre `hueso` |
 | `ceniza` | `#A1A09B` | texto secundario sobre oscuro | 7,6:1 sobre `tinta` |
 | `cenit` | `#FF5A1F` | acento: punto del logo, CTA sobre oscuro, indicadores | 6,6:1 sobre `tinta` |
-| `cenit-hondo` | `#C2410C` | acento para texto/CTA sobre claro | 4,9:1 sobre `hueso` |
-| `whatsapp` | `#128C4A` | botón de pedido (texto blanco 4,6:1) | — |
+| `cenit-hondo` | `#B03A0A` | acento para texto/CTA sobre claro | 5,6:1 sobre `hueso`, 5,1:1 sobre `niebla` |
+| `whatsapp` | `#0E7A40` | botón de pedido (texto blanco 5,4:1) | — |
 
 - **Tipografía** (libre, autoalojada):
   - Geist Variable para títulos y cuerpo.

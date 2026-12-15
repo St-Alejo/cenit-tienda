@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDict, isLocale, ruta } from "@/lib/i18n";
 import { Catalogo } from "@/components/tienda/Catalogo";
+import { Titular } from "@/components/motion/Titular";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/catalogo">): Promise<Metadata> {
   const { lang } = await params;
@@ -21,7 +22,7 @@ export default async function PaginaCatalogo({ params }: PageProps<"/[lang]/cata
   return (
     <div className="min-h-svh bg-niebla" data-tema="claro">
       <header className="contenedor pb-10 pt-32 md:pt-40">
-        <h1 className="t-display revela">{t.titulo}</h1>
+        <Titular as="h1" className="t-display">{t.titulo}</Titular>
         <p className="t-lead secundario mt-5 max-w-[48ch] revela" style={{ ["--i" as string]: 1 }}>
           {t.texto}
         </p>

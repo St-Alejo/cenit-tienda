@@ -47,7 +47,12 @@ export function Navbar({ lang }: { lang: Locale }) {
     };
   }, [path]);
 
-  useEffect(() => setAbierto(false), [path]);
+  // Al cambiar de ruta el menú se cierra (ajuste durante el render, sin efecto en cascada).
+  const [pathPrevio, setPathPrevio] = useState(path);
+  if (pathPrevio !== path) {
+    setPathPrevio(path);
+    setAbierto(false);
+  }
   useEffect(() => {
     document.documentElement.style.overflow = abierto ? "hidden" : "";
     if (!abierto) return;
@@ -88,7 +93,8 @@ export function Navbar({ lang }: { lang: Locale }) {
             </li>
           ))}
         </ul>
-        <Link
+        {/* Navegación completa: el <html> cambia de idioma y el script de cabecera debe volver a correr. */}
+        <a
           href={traducirRuta(path, otroIdioma(lang))}
           hrefLang={otroIdioma(lang)}
           lang={otroIdioma(lang)}
@@ -97,14 +103,14 @@ export function Navbar({ lang }: { lang: Locale }) {
           data-testid="cambio-idioma"
         >
           {t.nav.idiomaCorto}
-        </Link>
+        </a>
         <Link href={ruta(lang, "carrito")} className="relative flex items-center gap-2 text-[0.84rem]" data-testid="enlace-carrito">
           <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
             <path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Zm3 0V7a4 4 0 0 1 8 0v1" fill="none" stroke="currentColor" strokeWidth="1.6" />
           </svg>
           <span className="sr-only">{t.nav.carrito}</span>
           {unidades > 0 && (
-            <span className="absolute -right-2 -top-1.5 grid size-4 place-items-center rounded-full bg-cenit font-mono text-[0.62rem] font-medium text-tinta" data-testid="contador-carrito">
+            <span key={unidades} className="contador-salta absolute -right-2 -top-1.5 grid size-4 place-items-center rounded-full bg-cenit font-mono text-[0.62rem] font-medium text-tinta" data-testid="contador-carrito">
               {unidades}
             </span>
           )}
@@ -113,7 +119,7 @@ export function Navbar({ lang }: { lang: Locale }) {
           href={enlaceWhatsApp(t.cierre.mensaje)}
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden rounded-full bg-whatsapp px-4 py-1.5 text-[0.8rem] font-medium text-white transition-colors hover:bg-[#0e7a40] md:block"
+          className="hidden rounded-full bg-whatsapp px-4 py-1.5 text-[0.8rem] font-medium text-white transition-colors hover:bg-[#0b6635] md:block"
         >
           {t.nav.whatsapp}
         </a>
@@ -151,9 +157,9 @@ export function Navbar({ lang }: { lang: Locale }) {
           <a href={enlaceWhatsApp(t.cierre.mensaje)} target="_blank" rel="noopener noreferrer" className="boton boton-whatsapp">
             {t.hero.ctaWhatsapp}
           </a>
-          <Link href={traducirRuta(path, otroIdioma(lang))} hrefLang={otroIdioma(lang)} lang={otroIdioma(lang)} className="boton boton-borde">
+          <a href={traducirRuta(path, otroIdioma(lang))} hrefLang={otroIdioma(lang)} lang={otroIdioma(lang)} className="boton boton-borde">
             {t.nav.idioma}
-          </Link>
+          </a>
         </div>
       </div>
     </header>

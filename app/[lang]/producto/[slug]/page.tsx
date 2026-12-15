@@ -34,9 +34,9 @@ export default async function PaginaProducto({ params }: PageProps<"/[lang]/prod
       <section className="bg-niebla py-20">
         <div className="contenedor">
           <h2 className="t-h2">{t.producto.relacionados}</h2>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="sin-barra -mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4" data-testid="relacionados">
             {relacionados.map((r) => (
-              <li key={r.slug}>
+              <li key={r.slug} className="w-[72vw] max-w-[18rem] shrink-0 snap-start sm:w-auto sm:max-w-none">
                 <TarjetaProducto p={r} lang={lang} />
               </li>
             ))}
