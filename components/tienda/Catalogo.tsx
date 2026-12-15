@@ -120,7 +120,7 @@ export function Catalogo({ lang }: { lang: Locale }) {
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-testid="grilla-catalogo">
           {lista.map((p, i) => (
             <li key={p.slug}>
-              <TarjetaProducto p={p} lang={lang} prioridad={i < 4} />
+              <TarjetaProducto p={p} lang={lang} prioridad={i < 4} nivel="h2" />
             </li>
           ))}
         </ul>

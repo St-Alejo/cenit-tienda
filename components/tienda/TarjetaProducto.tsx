@@ -7,7 +7,19 @@ import { cuota, formatoCOP } from "@/lib/precio";
 import { precioDesde, type Producto } from "@/lib/productos";
 
 /** Tarjeta con puntos de color que cambian la foto, precio desde y cuota a 24 meses. */
-export function TarjetaProducto({ p, lang, prioridad = false }: { p: Producto; lang: Locale; prioridad?: boolean }) {
+export function TarjetaProducto({
+  p,
+  lang,
+  prioridad = false,
+  nivel = "h3",
+}: {
+  p: Producto;
+  lang: Locale;
+  prioridad?: boolean;
+  /** h2 en el catálogo (va justo bajo el h1); h3 donde la sección ya tiene su h2. */
+  nivel?: "h2" | "h3";
+}) {
+  const Titulo = nivel;
   const t = getDict(lang).tienda;
   const [color, setColor] = useState(p.colores[0]);
   const desde = precioDesde(p);
@@ -41,11 +53,11 @@ export function TarjetaProducto({ p, lang, prioridad = false }: { p: Producto; l
           ))}
         </div>
       )}
-      <h3 className="mt-4 text-lg font-semibold tracking-[-0.02em]">
+      <Titulo className="mt-4 text-lg font-semibold tracking-[-0.02em]">
         <Link href={href} className="after:absolute after:inset-0 after:content-['']">
           {p.nombre}
         </Link>
-      </h3>
+      </Titulo>
       <p className="secundario mt-1 line-clamp-2 text-sm">{p.lema[lang]}</p>
       <p className="mt-auto pt-5">
         <span className="secundario text-xs">{t.desde} </span>

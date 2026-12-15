@@ -110,5 +110,5 @@ galería, variantes (color, capacidad), precio en COP, cuotas y botón WhatsApp,
 - [x] Fase 3: imágenes IA (ChatGPT, Gemini): hero, escenas iPad/Mac, og y 18 fotos de catálogo
 - [x] Fase 4: landing completa (selector de color con 3 secuencias, cierre con la marca, titulares con máscara)
 - [x] Fase 5: tienda (catálogo con filtros, ficha, carrito y pedido por WhatsApp; relacionados en carrusel en móvil)
-- [ ] Fase 6: calidad
+- [x] Fase 6: calidad (65 E2E en Chromium y WebKit, axe sin fallos graves, Lighthouse móvil 93/100/100/100 en inicio, GIF y comparación con apple.com)
 - [ ] Fase 7: publicación
