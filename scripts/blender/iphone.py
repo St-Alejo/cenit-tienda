@@ -211,6 +211,14 @@ def construir(color="naranja"):
         "flash": E.principled("Flash", (0.92, 0.86, 0.66), 0.45, 0.0, **{"Subsurface Weight": 0.3}),
         "pantalla": mat_pantalla(),
     }
+    if color == "naranja":
+        # El naranja viraba a salmón cuando la espalda reflejaba las tiras blancas: el especular
+        # teñido conserva el color en los ángulos rasantes y el vidrio va un punto más saturado.
+        for k in ("alu", "alu_meseta", "alu_pulido", "logo", "vidrio_tras"):
+            p = next(n for n in M[k].node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+            p.inputs["Specular Tint"].default_value = (*base, 1.0)
+        p = next(n for n in M["vidrio_tras"].node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        p.inputs["Base Color"].default_value = (0.62, 0.1, 0.008, 1.0)
     raiz = E.vacio("Telefono")
 
     # Unibody de aluminio con cantos redondeados.
@@ -301,6 +309,17 @@ def construir(color="naranja"):
     E.luz_area("Recorte D", (22, 26, 4), (0, 0, 0), 9000, (3, 40), color=(0.92, 0.96, 1.0))
     cam = E.camara((0, -62, 4), (0, 0, 0), focal=85)
     animar(raiz, cam)
+    if color == "naranja":
+        # Al salir del acercamiento la espalda refleja de lleno la tira izquierda y el estudio HDRI,
+        # y el naranja se lava a melocotón: ambos bajan mientras dura ese ángulo.
+        tira = bpy.data.lights["Tira I"]
+        fondo = next(n for n in bpy.context.scene.world.node_tree.nodes if n.type == "BACKGROUND")
+        f0 = fondo.inputs["Strength"].default_value
+        for f, e, m in ((108, 7000, 1.0), (124, 1000, 0.25), (150, 1000, 0.25), (166, 7000, 1.0)):
+            tira.energy = e
+            tira.keyframe_insert("energy", frame=f)
+            fondo.inputs["Strength"].default_value = f0 * m
+            fondo.inputs["Strength"].keyframe_insert("default_value", frame=f)
     return raiz
 
 
