@@ -37,6 +37,31 @@ Imágenes creadas para este proyecto, sin fotos ni material de Apple:
 Los originales se recortan y comprimen a WebP con `scripts/fichas_fondo.py` (catálogo, 4:5)
 y `scripts/escena.py` (escenas: versión 16:9 y recorte vertical `-p`).
 
+## v3: fotos de partida y clips con IA
+
+Los productos de la v3 salen de fotos fijas generadas con IA (Codex imagegen, GPT Image) y de
+clips cortos de imagen a video con Kling 3.0 en Higgsfield (fotograma inicial y final). No se usan
+fotos, videos ni texturas de Apple: las fotos reales de Wikimedia Commons que sirvieron para
+comparar viven solo en `research/referencias/` (fuera de git) y no se publican.
+
+Los clips se pasan a fotogramas WebP con `scripts/clip_frames.py`, que también lleva el fondo
+al color exacto de cada sección.
+
+### Registro de créditos de Higgsfield (tope v3: 80)
+
+| # | Clip | Modelo | Créditos | Acumulado | Resultado |
+|---|---|---|---|---|---|
+| 1 | iPhone naranja, giro frente → espalda (5 s) | Kling 3.0 pro, sin audio | 8,75 | 8,75 | usado 0–3,75 s; desde ~4 s se lava la espalda |
+| 2 | iPhone azul, giro frente → espalda (5 s) | Kling 3.0 pro, sin audio | 8,75 | 17,50 | usado 0–3,75 s; desde ~4 s se lava la espalda |
+| 3 | iPhone plata, giro frente → espalda (5 s) | Kling 3.0 pro, sin audio | 8,75 | 26,25 | usado 0–3,75 s; desde ~4 s se lava la espalda |
+| 4 | AirPods Pro, estuche se abre y salen los auriculares (5 s) | Kling 3.0 pro, sin audio | 8,75 | 35,00 | usado entero (5 s), sin deformaciones |
+
+### Modelos 3D descargados (camino A)
+
+Se encontraron modelos del iPhone 17 Pro en Sketchfab (naranja, azul y plata), pero la descarga
+pide iniciar sesión y la extensión de Chrome no estaba conectada. No se descargó ninguno; la v3 usa
+el camino B.
+
 ## Tipografía
 
 Geist y Geist Mono (Vercel), licencia SIL Open Font License 1.1, servidas con `next/font`.

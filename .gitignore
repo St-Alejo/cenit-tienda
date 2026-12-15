@@ -45,3 +45,9 @@ __pycache__/
 .env*
 
 V2-LISTO.txt
+V3-LISTO.txt
+
+# v3: fotos de partida, clips y fotogramas intermedios (regenerables)
+/assets/v3/
+/assets/modelos-descargados/
+/research/referencias/
