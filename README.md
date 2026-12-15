@@ -85,8 +85,9 @@
 
   | Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
   |---|---|---|---|---|
-  | Inicio | 93 | 100 | 100 | 100 |
+  | Inicio (ES y EN) | 91–93 | 100 | 100 | 100 |
   | Catálogo | 100 | 100 | 100 | 100 |
+  | Ficha de producto | 100 | 100 | 100 | 100 |
 
 ## Correr en local
 ```bash
