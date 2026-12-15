@@ -31,6 +31,14 @@ def caja_reloj(M):
     importlib.reload(I)
     caja = I.cuerpo_redondeado("Caja", ANCHO, GROSOR, ALTO, 1.05, 0.38, seg=20)
     E.asignar(caja, M["titanio"])
+    # Ranuras de las correas en los cantos de arriba y abajo de la caja.
+    for z in (ALTO / 2 - 0.02, -ALTO / 2 + 0.02):
+        ran = E.caja_redondeada("Ranura", (ANCHO_CORREA + 0.16, 0.36, 0.1), 0.04, segmentos=4)
+        ran.location = (0, 0.06, z)
+        E.booleano(caja, ran)
+    # Bisel negro: vidrio negro de borde a borde bajo el cristal; la pantalla activa va dentro.
+    bisel = I.plano_redondeado("Bisel", ANCHO - 0.2, ALTO - 0.2, 0.95, -GROSOR / 2 - 0.004, seg=20)
+    E.asignar(bisel, M["negro"])
     # Cristal abombado: contorno redondeado extruido y escalado hacia el frente.
     vidrio = I.plano_redondeado("Cristal", ANCHO - 0.12, ALTO - 0.12, 0.98, -GROSOR / 2 - 0.02, seg=20)
     E.activar(vidrio)
@@ -46,8 +54,8 @@ def caja_reloj(M):
     sub.levels = sub.render_levels = 2
     E.suave(vidrio, 180)
     E.asignar(vidrio, M["cristal"])
-    pantalla = I.plano_redondeado("Pantalla", ANCHO - 0.5, ALTO - 0.5, 0.8, -GROSOR / 2 - 0.006, seg=20)
-    E.asignar(pantalla, M["negro"])
+    pantalla = I.plano_redondeado("Pantalla", ANCHO - 0.66, ALTO - 0.66, 0.72, -GROSOR / 2 - 0.006, seg=20)
+    E.asignar(pantalla, M["esfera"])
 
     # Esfera: anillo de progreso naranja y hora.
     bpy.ops.mesh.primitive_torus_add(major_radius=1.05, minor_radius=0.09, major_segments=128, minor_segments=12,
@@ -86,24 +94,60 @@ def caja_reloj(M):
     dato.data.align_y = "CENTER"
     dato.data.size = 0.36
     E.asignar(dato, M["texto_tenue"])
+    # Complicaciones en las esquinas: marcan el borde de la pantalla activa frente al bisel.
+    extras = []
+    for cuerpo, x, z, alin, mat in (("LUN 14", -1.38, 1.72, "LEFT", M["texto_acento"]),
+                                     ("24°", 1.38, 1.72, "RIGHT", M["texto_tenue"]),
+                                     ("62 LPM", -1.38, -1.78, "LEFT", M["texto_tenue"]),
+                                     ("86 %", 1.38, -1.78, "RIGHT", M["texto_tenue"])):
+        bpy.ops.object.text_add(location=(x, -GROSOR / 2 - 0.03, z), rotation=(math.radians(90), 0, 0))
+        t = bpy.context.object
+        t.name = f"Comp-{cuerpo}"
+        t.data.body = cuerpo
+        t.data.align_x = alin
+        t.data.align_y = "CENTER"
+        t.data.size = 0.21
+        E.asignar(t, mat)
+        extras.append(t)
 
-    # Corona digital y botón lateral.
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.33, depth=0.32, vertices=96, location=(ANCHO / 2 + 0.12, 0, 0.75), rotation=(0, math.radians(90), 0))
+    # Corona digital estriada, con collar, y botón lateral plano.
+    xc = ANCHO / 2
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.36, depth=0.3, vertices=144, location=(0, 0, 0))
     corona = bpy.context.object
     corona.name = "Corona"
+    E.activar(corona)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bm = bmesh.from_edit_mesh(corona.data)
+    paso = 2 * math.pi / 144
+    for v in bm.verts:
+        rad = math.hypot(v.co.x, v.co.y)
+        if rad > 0.2:
+            k = round(math.atan2(v.co.y, v.co.x) / paso)
+            f = 1.0 if k % 2 == 0 else 0.93  # estrías
+            v.co.x *= f
+            v.co.y *= f
+    bmesh.update_edit_mesh(corona.data)
+    bpy.ops.object.mode_set(mode="OBJECT")
     bv = corona.modifiers.new("B", "BEVEL")
-    bv.width = 0.05
-    bv.segments = 4
-    E.suave(corona, 30)
-    E.asignar(corona, M["titanio"])
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.1, depth=0.02, vertices=48, location=(ANCHO / 2 + 0.285, -0.0, 0.75), rotation=(0, math.radians(90), 0))
-    punto = bpy.context.object
-    punto.name = "PuntoCorona"
-    E.asignar(punto, M["anillo"])
-    boton = E.caja_redondeada("Boton", (0.14, 0.42, 1.3), 0.06, segmentos=6)
-    boton.location = (ANCHO / 2 + 0.03, 0, -0.75)
+    bv.width = 0.03
+    bv.segments = 3
+    bv.limit_method = "ANGLE"
+    corona.location = (xc + 0.2, 0.0, 0.78)
+    corona.rotation_euler = (0, math.radians(90), 0)
+    E.asignar(corona, M["acero"])
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.27, depth=0.12, vertices=96, location=(xc + 0.02, 0.0, 0.78), rotation=(0, math.radians(90), 0))
+    collar = bpy.context.object
+    collar.name = "CollarCorona"
+    E.suave(collar, 30)
+    E.asignar(collar, M["titanio"])
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.3, depth=0.02, vertices=96, location=(xc + 0.355, 0.0, 0.78), rotation=(0, math.radians(90), 0))
+    tapa = bpy.context.object
+    tapa.name = "TapaCorona"
+    E.asignar(tapa, M["acero"])
+    boton = E.caja_redondeada("Boton", (0.1, 0.36, 1.45), 0.05, segmentos=6)
+    boton.location = (xc + 0.02, 0, -0.78)
     E.asignar(boton, M["titanio"])
-    partes = [caja, vidrio, pantalla, anillo, arco, hora, dato, corona, punto, boton]
+    partes = [caja, bisel, vidrio, pantalla, anillo, arco, hora, dato, corona, collar, tapa, boton] + extras
     return partes
 
 
@@ -139,13 +183,19 @@ def curvar(o, angulo, largo):
     return m
 
 
-def correa_lisa(nombre, mat, grosor=0.32):
+def correa_lisa(nombre, mat, grosor=0.32, agujeros=False):
     t = tira(nombre, LARGO, ANCHO_CORREA, grosor)
     E.activar(t)
     bv = t.modifiers.new("Bisel", "BEVEL")
     bv.width = min(0.13, grosor * 0.45)
     bv.segments = 6
     bpy.ops.object.modifier_apply(modifier=bv.name)
+    if agujeros and nombre.endswith("-B"):
+        # Deportiva: la mitad larga lleva los agujeros del pasador.
+        for i in range(7):
+            bpy.ops.mesh.primitive_cylinder_add(radius=0.085, depth=1.0, vertices=24, location=(0, 0, 1.6 + i * 0.62),
+                                                rotation=(math.radians(90), 0, 0))
+            E.booleano(t, bpy.context.object)
     rebanar(t, LARGO)
     E.suave(t, 60)
     E.asignar(t, mat)
@@ -263,17 +313,35 @@ def mat_tejido():
     return m
 
 
-def montar_correa(partes_fn, nombre):
-    """Dos mitades (arriba y abajo) unidas a un vacío que se desliza en X."""
+def conector(nombre, z, signo, M, grupo):
+    """Conector deslizante de la correa: pieza metálica que entra en la ranura de la caja,
+    con el pasador de bloqueo marcado en su cara."""
+    c = E.caja_redondeada(nombre, (ANCHO_CORREA + 0.1, 0.34, 0.42), 0.1, segmentos=5)
+    c.location = (0, 0.06, z + signo * 0.05)
+    E.asignar(c, M["titanio"])
+    c.parent = grupo
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.045, depth=ANCHO_CORREA - 0.3, vertices=32,
+                                        location=(0, 0.06 - 0.17, z + signo * 0.05), rotation=(0, math.radians(90), 0))
+    p = bpy.context.object
+    p.name = nombre + "-pasador"
+    E.suave(p, 40)
+    E.asignar(p, M["acero"])
+    p.parent = grupo
+
+
+def montar_correa(partes_fn, nombre, M):
+    """Dos mitades (arriba y abajo) con su conector, unidas a un vacío que se desliza en X."""
     grupo = E.vacio(nombre)
-    for lado, z0 in (("A", ALTO / 2 - 0.35), ("B", -ALTO / 2 + 0.35)):
+    for lado, z0 in (("A", ALTO / 2 - 0.05), ("B", -ALTO / 2 + 0.05)):
         o = partes_fn(f"{nombre}-{lado}")
         if lado == "B":
             o.rotation_euler = (math.radians(180), 0, 0)
             bpy.ops.object.select_all(action="DESELECT")
-        o.location = (0, 0.05, z0)
+        signo = 1 if lado == "A" else -1
+        o.location = (0, 0.05, z0 + signo * 0.22)
         curvar(o, math.radians(-75 if lado == "A" else 75), LARGO)
         o.parent = grupo
+        conector(f"{nombre}-{lado}-conector", z0, signo, M, grupo)
     return grupo
 
 
@@ -281,14 +349,20 @@ def construir():
     E.limpiar()
     E.motor(muestras=128)
     E.mundo("studio_small_09", fuerza=0.7, giro=math.radians(-30))
+    import iphone as I
+
     M = {
-        "titanio": E.principled("Titanio", (0.62, 0.6, 0.57), 0.24, 1.0, **{"Anisotropic": 0.3}),
+        # Caja de aluminio anodizado plata con granallado fino, como la del iPhone.
+        "titanio": I.mat_anodizado("AluminioReloj", (0.82, 0.82, 0.81), 0.26, escala=1400.0, fuerza=0.01),
         "cristal": mat_cristal(),
-        "negro": E.principled("PantallaNegra", (0.002, 0.002, 0.003), 0.15),
-        "anillo": E.principled("Anillo", (1.0, 0.3, 0.06), 0.4, 0.0, **{"Emission Color": (1.0, 0.3, 0.06, 1), "Emission Strength": 2.2}),
-        "anillo_fondo": E.principled("AnilloFondo", (0.1, 0.03, 0.01), 0.5, 0.0, **{"Emission Color": (0.35, 0.08, 0.02, 1), "Emission Strength": 0.4}),
-        "texto": E.principled("Texto", (1, 1, 1), 0.4, 0.0, **{"Emission Color": (1, 0.97, 0.93, 1), "Emission Strength": 1.6}),
-        "texto_tenue": E.principled("TextoTenue", (0.6, 0.6, 0.6), 0.4, 0.0, **{"Emission Color": (0.55, 0.55, 0.55, 1), "Emission Strength": 1.0}),
+        "negro": E.principled("BiselNegro", (0.0015, 0.0015, 0.002), 0.08),
+        # Pantalla activa: negro OLED apenas levantado para que el bisel se lea como marco.
+        "esfera": E.principled("Esfera", (0.004, 0.004, 0.005), 0.3, 0.0, **{"Emission Color": (0.03, 0.032, 0.04, 1), "Emission Strength": 0.45}),
+        "anillo": E.principled("Anillo", (1.0, 0.2, 0.02), 0.4, 0.0, **{"Emission Color": (1.0, 0.2, 0.02, 1), "Emission Strength": 1.1}),
+        "anillo_fondo": E.principled("AnilloFondo", (0.08, 0.02, 0.005), 0.5, 0.0, **{"Emission Color": (0.3, 0.05, 0.01, 1), "Emission Strength": 0.35}),
+        "texto": E.principled("Texto", (1, 1, 1), 0.4, 0.0, **{"Emission Color": (1, 0.97, 0.93, 1), "Emission Strength": 1.2}),
+        "texto_tenue": E.principled("TextoTenue", (0.6, 0.6, 0.6), 0.4, 0.0, **{"Emission Color": (0.55, 0.55, 0.55, 1), "Emission Strength": 0.8}),
+        "texto_acento": E.principled("TextoAcento", (1.0, 0.2, 0.02), 0.4, 0.0, **{"Emission Color": (1.0, 0.22, 0.03, 1), "Emission Strength": 1.1}),
         "silicona": E.principled("Deportiva", (0.035, 0.036, 0.04), 0.48, 0.0, **{"Sheen Weight": 0.15, "Coat Weight": 0.1}),
         "tejido": mat_tejido(),
         "acero": E.principled("Acero", (0.78, 0.77, 0.75), 0.16, 1.0),
@@ -298,9 +372,9 @@ def construir():
     for p in caja_reloj(M):
         p.parent = raiz
     correas = {
-        "Deportiva": montar_correa(lambda n: correa_lisa(n, M["silicona"]), "Deportiva"),
-        "Tejida": montar_correa(lambda n: correa_lisa(n, M["tejido"]), "Tejida"),
-        "Eslabones": montar_correa(lambda n: correa_lisa(n, M["milanesa"], grosor=0.2), "Eslabones"),
+        "Deportiva": montar_correa(lambda n: correa_lisa(n, M["silicona"], agujeros=True), "Deportiva", M),
+        "Tejida": montar_correa(lambda n: correa_lisa(n, M["tejido"]), "Tejida", M),
+        "Eslabones": montar_correa(lambda n: correa_lisa(n, M["milanesa"], grosor=0.2), "Eslabones", M),
     }
     for g in correas.values():
         g.parent = raiz
