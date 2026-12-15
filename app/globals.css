@@ -584,6 +584,14 @@ html:not(.mov) .iphone-colores {
 html:not(.mov) .watch-fichas {
   margin: 2rem auto 0;
 }
+/* En horizontal el reloj v3 ocupa el centro de alto a alto: las fichas van bajo el titular. */
+@media (min-width: 768px) and (orientation: landscape) {
+  .mov .watch-fichas {
+    right: auto;
+    left: max(clamp(1.25rem, 4vw, 3rem), calc((100vw - 82rem) / 2 + 3rem));
+    width: min(34rem, 40vw);
+  }
+}
 .watch-ficha {
   opacity: calc(0.45 + var(--v, 1) * 0.55);
   transition: opacity 0.3s;

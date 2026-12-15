@@ -72,7 +72,7 @@ export const en: typeof es = {
       { nombre: "Woven", texto: "Stretchy, buckle-free, all day long." },
       { nombre: "Milanese loop", texto: "Woven steel that closes with a magnet. For dinner." },
     ],
-    poster: "Apple Watch with a titanium case and three bands: black sport, orange woven and Milanese loop",
+    poster: "Apple Watch with an aluminium case and three bands: black sport, orange woven and Milanese loop",
     cta: "See Apple Watch",
   },
   ipadMac: {

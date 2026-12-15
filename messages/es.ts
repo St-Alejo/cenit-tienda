@@ -70,7 +70,7 @@ export const es = {
       { nombre: "Tejida", texto: "Elástica, sin hebilla, para todo el día." },
       { nombre: "Malla milanesa", texto: "Acero tejido que cierra con imán. Para la cena." },
     ],
-    poster: "Apple Watch con caja de titanio y tres correas: deportiva negra, tejida naranja y malla milanesa",
+    poster: "Apple Watch con caja de aluminio y tres correas: deportiva negra, tejida naranja y malla milanesa",
     cta: "Ver Apple Watch",
   },
   ipadMac: {
