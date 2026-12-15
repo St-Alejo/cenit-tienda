@@ -76,9 +76,9 @@ misma licencia. El crédito se muestra en cada ficha de producto (`lib/creditos.
 
 | Ficha (`public/img/productos/`) | Foto original | Autor | Licencia | Notas |
 |---|---|---|---|---|
-| iphone-17-pro-naranja.webp | [Cosmic Orange iPhone 17 Pro Max.jpg](https://commons.wikimedia.org/wiki/File:Cosmic_Orange_iPhone_17_Pro_Max.jpg) | Ahmad Ali Karim | CC0 | foto de un 17 Pro Max: mismo diseño que el 17 Pro |
+| iphone-17-pro-naranja.webp | [Cosmic Orange iPhone 17 Pro Max.jpg](https://commons.wikimedia.org/wiki/File:Cosmic_Orange_iPhone_17_Pro_Max.jpg) | Ahmad Ali Karim | CC0 | foto de un 17 Pro Max: mismo diseño que el 17 Pro. **Retocada:** logo realzado |
 | iphone-17-pro-azul.webp | [Deep Blue iPhone 17 Pro Max.jpg](https://commons.wikimedia.org/wiki/File:Deep_Blue_iPhone_17_Pro_Max.jpg) | Ahmad Ali Karim | CC0 | ídem (17 Pro Max) |
-| iphone-17-pro-plata.webp | [Silver iPhone 17 Pro Max.jpg](https://commons.wikimedia.org/wiki/File:Silver_iPhone_17_Pro_Max.jpg) | Ahmad Ali Karim | CC0 | ídem (17 Pro Max) |
+| iphone-17-pro-plata.webp | [Silver iPhone 17 Pro Max.jpg](https://commons.wikimedia.org/wiki/File:Silver_iPhone_17_Pro_Max.jpg) | Ahmad Ali Karim | CC0 | ídem (17 Pro Max). **Retocada:** logo realzado |
 | iphone-17.webp | [Sage iPhone 17.jpg](https://commons.wikimedia.org/wiki/File:Sage_iPhone_17.jpg) | Ahmad Ali Karim | CC0 |  |
 | iphone-air.webp | [Sky Blue iPhone Air.jpg](https://commons.wikimedia.org/wiki/File:Sky_Blue_iPhone_Air.jpg) | Ahmad Ali Karim | CC0 |  |
 | airpods-pro-3.webp | [AirPods Pro 3 with case.jpg](https://commons.wikimedia.org/wiki/File:AirPods_Pro_3_with_case.jpg) | Auggie G | CC BY 3.0 | original pequeño (695 px): ampliado ×1,6 con un enfoque leve |
@@ -91,6 +91,13 @@ misma licencia. El crédito se muestra en cada ficha de producto (`lib/creditos.
 | macbook-pro.webp | [MacBook Pro (14-inch, M5, Space Black).jpg](https://commons.wikimedia.org/wiki/File:MacBook_Pro_(14-inch,_M5,_Space_Black).jpg) | AzureSaturn | CC0 | miniatura de 2560 px; se vació a mano el cable de seguridad |
 | watch-tejida.webp | la misma de watch-series-11 | KK IN HK (foto) | Dominio público | correa cambiada con IA (Codex imagegen): solo se reemplazó la zona de la correa; caja, pantalla y corona idénticas píxel a píxel a la foto |
 | watch-milanesa.webp | ídem | ídem | Dominio público | ídem, malla milanesa plateada |
+
+Ronda 6: los teléfonos (17 Pro, 17, Air) ya no se cortan por abajo. El soporte de exhibición
+tapaba el tramo inferior; se corta por encima de él y ese tramo se rehace con el propio teléfono
+(estirando la franja lisa de la espalda que queda justo encima y copiando en espejo la curva de
+las esquinas de arriba), con el alto de las proporciones reales. En el 17 Pro naranja y plata la
+luz de tienda borraba el logo: solo el logo se realzó con IA (Codex imagegen) y se mezcló al 60 %
+con la foto para que se vea como en la azul; ningún píxel fuera del logo cambió.
 
 No hay fotos libres del Series 10/11 con correa tejida ni con malla milanesa: esas dos variantes
 son la foto real con la correa editada por IA, verificada contra la foto (diferencia 0 en la caja).

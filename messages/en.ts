@@ -130,6 +130,7 @@ export const en: typeof es = {
     fotoDe: "Photo:",
     fotoAdaptada: "cut out onto a plain background",
     fotoCorrea: "band recreated with AI over the real photo",
+    fotoLogo: "logo enhanced with AI; the rest is the real photo",
     color: "Colour",
     opcion: "Option",
     capacidad: "Storage",

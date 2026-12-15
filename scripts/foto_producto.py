@@ -27,6 +27,8 @@ ap.add_argument("--borrar", action="append", default=[], help="x0,y0,x1,y1 en fr
 ap.add_argument("--quita-soporte", action="store_true")
 ap.add_argument("--piezas", type=float, default=0.08, help="conserva piezas con al menos esta fracción del tamaño de la mayor")
 ap.add_argument("--sangrado", type=float, default=None, help="corta el producto a esta fracción de su alto y lo apoya en el borde inferior (oculta soportes de tienda)")
+ap.add_argument("--completar", type=float, default=None, help="alto/ancho real del producto: rehace la parte que tapa el soporte (teléfonos de exhibición)")
+ap.add_argument("--completar-desde", type=float, default=0.9, help="fracción del alto visible donde empieza lo que tapa el soporte")
 ap.add_argument("--mascara", default=None, help="guarda la máscara para revisarla")
 a = ap.parse_args()
 
@@ -70,6 +72,40 @@ if a.quita_soporte:
     rgba.putalpha(Image.fromarray(al.clip(0, 255).astype(np.uint8)))
 if a.sangrado is not None:
     bot = int(top + (bot - top) * a.sangrado)
+if a.completar is not None:
+    # El soporte tapa la parte baja del teléfono. Se corta por encima de él y se rehace el tramo que
+    # falta con el propio teléfono: el cuerpo estira el tramo liso de la espalda que queda justo
+    # encima, y las esquinas de abajo copian (en espejo) la forma de las de arriba. El alto sale de
+    # las proporciones reales (alto/ancho).
+    arr = np.asarray(rgba).astype(np.float32)
+    corte = int(top + (bot - top) * a.completar_desde)
+    mitad = (al[top + (corte - top) // 2] > 40)
+    ancho = int(mitad.sum())
+    alto = int(round(ancho * a.completar))
+    falta = top + alto - corte
+    if falta > 0:
+        tapa = int(round(ancho * 0.16))           # alto de la esquina redondeada
+        banda = arr[corte - int(alto * 0.08):corte]
+        cuerpo = np.asarray(Image.fromarray(banda.clip(0, 255).astype(np.uint8)).resize((arr.shape[1], falta), Image.BICUBIC)).astype(np.float32)
+        alfa = np.repeat(arr[corte - 1:corte, :, 3], falta, axis=0)
+        espejo = arr[top:top + tapa, :, 3][::-1]
+        n = min(tapa, falta)
+        alfa[-n:] = np.minimum(alfa[-n:], espejo[-n:])
+        cuerpo[:, :, 3] = alfa
+        # Canto metálico en las esquinas de abajo: el color del marco lateral, en un aro de 3 px.
+        opaca = arr[corte - 1, :, 3] > 128
+        xs_ = np.where(opaca)[0]
+        marco = np.concatenate([arr[corte - 1, xs_[:3], :3], arr[corte - 1, xs_[-3:], :3]]).mean(axis=0)
+        m = cuerpo[:, :, 3] > 128
+        dentro = ndimage.binary_erosion(m, iterations=3)
+        aro = m & ~dentro
+        aro[: max(0, falta - tapa)] = False
+        cuerpo[aro, :3] = 0.35 * cuerpo[aro, :3] + 0.65 * marco
+        nuevo = np.zeros((max(arr.shape[0], top + alto + 2), arr.shape[1], 4), np.float32)
+        nuevo[:corte] = arr[:corte]
+        nuevo[corte:corte + falta] = cuerpo
+        rgba = Image.fromarray(nuevo.clip(0, 255).astype(np.uint8), "RGBA")
+        bot = corte + falta - 1
 prod = rgba.crop((izq, top, der + 1, bot + 1))
 k = min(W * a.ancho / prod.width, H * a.alto / prod.height)
 prod = prod.resize((max(1, round(prod.width * k)), max(1, round(prod.height * k))), Image.LANCZOS)
