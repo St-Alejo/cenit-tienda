@@ -4,7 +4,9 @@ Usa los clips de assets/v3/clips/iphone-{naranja,azul,plata}.mp4 (0–3,75 s: fr
 espalda en 3/4). Cada color empieza donde termina el anterior, en el perfil, que es el único
 encuadre donde el cambio no se nota:
 
-  naranja frente→perfil · azul perfil→espalda→perfil · plata perfil→frente→perfil · naranja perfil→frente
+  naranja 3/4→perfil · azul perfil→espalda→perfil · plata perfil→3/4→perfil · naranja perfil→3/4
+
+Los cambios son cortes secos en el fotograma exacto de canto: nunca hay dos teléfonos a la vez.
 
 El último fotograma es el primero, así el bucle no salta. Saca public/video/hero{,-p}.{webm,mp4}
 y el póster public/img/hero{,-p}.webp (primer fotograma, imagen LCP).
@@ -27,6 +29,9 @@ from clip_frames import hex_rgb, procesar  # noqa: E402
 RAIZ = Path(__file__).resolve().parent.parent
 FONDO = "0A0A0B"
 HASTA = 3.75
+# Entre ~0,4 y 1,4 s Kling vela la pantalla y el frente y el canto se ven superpuestos: el bucle
+# arranca en el 3/4 limpio (fotograma 36, 1,5 s) y nunca pasa por ese tramo.
+INICIO = 36
 FPS = 24
 COLORES = ("naranja", "azul", "plata")
 VARIANTES = {"l": ("", 1600, 900, "1300k"), "p": ("-p", 720, 1280, "900k")}
@@ -93,7 +98,8 @@ def main():
             clips[c] = alinear(clips[c], dx, dy)
         n, a, p = clips["naranja"], clips["azul"], clips["plata"]
         pn, pa, pp = perf["naranja"], perf["azul"], perf["plata"]
-        seq = (n[:pn] + a[pa:] + a[pa:-1][::-1][:-1] + p[pp::-1] + p[1:pp] + n[pn:0:-1])
+        i0 = INICIO
+        seq = (n[i0:pn] + a[pa:] + a[pa:-1][::-1][:-1] + p[pp:i0 - 1:-1] + p[i0 + 1:pp] + n[pn:i0:-1])
         print(f"bucle: {len(seq)} fotogramas, {len(seq) / FPS:.1f} s")
         out = Path(tmp) / "hero"
         out.mkdir()
