@@ -131,6 +131,7 @@ export const en: typeof es = {
     fotoAdaptada: "cut out onto a plain background",
     fotoCorrea: "band recreated with AI over the real photo",
     fotoLimpia: "hand and store security tag removed with AI",
+    imagenIa: "Product image generated with AI from the photo by",
     color: "Colour",
     opcion: "Option",
     capacidad: "Storage",

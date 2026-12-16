@@ -31,7 +31,28 @@ ap.add_argument("--completar", type=float, default=None, help="alto/ancho real d
 ap.add_argument("--completar-desde", type=float, default=0.9, help="fracción del alto visible donde empieza lo que tapa el soporte")
 ap.add_argument("--mascara", default=None, help="guarda la máscara para revisarla")
 ap.add_argument("--telefono", action="store_true", help="teléfono de frente sobre un soporte más ancho que él: el contorno sale del propio teléfono (lados de la parte sin soporte, borde de abajo medido en la foto, esquinas de abajo en espejo de las de arriba); el contenido es la foto tal cual")
+ap.add_argument("--fondo-propio", action="store_true", help="imagen de estudio sobre fondo liso (generada): no se recorta; se iguala su fondo al de la tienda y se conserva su sombra")
 a = ap.parse_args()
+
+if a.fondo_propio:
+    src = np.asarray(Image.open(a.orig).convert("RGB")).astype(np.float32)
+    h0, w0, _ = src.shape
+    esquinas = np.concatenate([src[:40, :40], src[:40, -40:], src[-40:, :40], src[-40:, -40:]]).reshape(-1, 3)
+    src = (src + (np.array(FONDO) - esquinas.mean(axis=0))).clip(0, 255)
+    dif = np.abs(src - np.array(FONDO)).max(axis=2) > 10
+    from scipy import ndimage as _nd
+    dif = _nd.binary_opening(dif, iterations=2)
+    ys, xs = np.where(dif)
+    top, bot, izq, der = ys.min(), ys.max(), xs.min(), xs.max()
+    k = min(W * a.ancho / (der - izq + 1), H * a.alto / (bot - top + 1))
+    img = Image.fromarray(src.astype(np.uint8)).resize((round(w0 * k), round(h0 * k)), Image.LANCZOS)
+    pw, ph = (der - izq + 1) * k, (bot - top + 1) * k
+    px, py = (W - pw) / 2 - izq * k, (H - ph) * 0.5 - top * k
+    lienzo = Image.new("RGB", (W, H), FONDO)
+    lienzo.paste(img, (round(px), round(py)))
+    lienzo.save(a.salida, "WEBP", quality=86, method=6)
+    print(a.salida, (round(pw), round(ph)), f"x{k:.2f}")
+    raise SystemExit
 
 im = Image.open(a.orig)
 im = ImageOps.exif_transpose(im).convert("RGB")

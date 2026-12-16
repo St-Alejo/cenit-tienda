@@ -5,7 +5,8 @@
  */
 /** ia: la correa se cambió con IA sobre la foto real; el reloj no se tocó. */
 /** limpia: foto real de un teléfono en la mano; la IA quitó la mano y la etiqueta de seguridad. */
-export type Credito = { autor: string; licencia: string; licenciaUrl: string; fuente: string; ia?: boolean; limpia?: boolean };
+/** generada: imagen de estudio generada con IA usando la foto real como referencia del producto. */
+export type Credito = { autor: string; licencia: string; licenciaUrl: string; fuente: string; ia?: boolean; limpia?: boolean; generada?: boolean };
 
 export const CREDITOS: Record<string, Credito> = {
   "/img/productos/iphone-17-pro-naranja-v7.webp": {
@@ -73,34 +74,39 @@ export const CREDITOS: Record<string, Credito> = {
     fuente: "https://commons.wikimedia.org/wiki/File:Apple_Watch_Series_10.png",
     ia: true,
   },
-  "/img/productos/watch-ultra-3.webp": {
+  "/img/productos/watch-ultra-3-v8.webp": {
     autor: "Genetichazzard",
     licencia: "CC BY-SA 4.0",
     licenciaUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     fuente: "https://commons.wikimedia.org/wiki/File:Apple_Watch_Ultra_Series_3_Natural_Titanium_Case.jpg",
+    generada: true,
   },
-  "/img/productos/ipad-air.webp": {
+  "/img/productos/ipad-air-v8.webp": {
     autor: "茅野ふたば",
     licencia: "CC BY-SA 4.0",
     licenciaUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     fuente: "https://commons.wikimedia.org/wiki/File:IPad_Air_11-inch_(M3).jpg",
+    generada: true,
   },
-  "/img/productos/ipad-pro.webp": {
+  "/img/productos/ipad-pro-v8.webp": {
     autor: "P1898",
     licencia: "CC BY 4.0",
     licenciaUrl: "https://creativecommons.org/licenses/by/4.0",
     fuente: "https://commons.wikimedia.org/wiki/File:Apple_iPad_Pro_11-inch_2026-08-09_M5-powered_01.jpg",
+    generada: true,
   },
-  "/img/productos/macbook-air.webp": {
+  "/img/productos/macbook-air-v8.webp": {
     autor: "AzureSaturn",
     licencia: "CC0",
     licenciaUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
     fuente: "https://commons.wikimedia.org/wiki/File:MacBook_Air_(13-inch,_M4,_Silver).jpg",
+    generada: true,
   },
-  "/img/productos/macbook-pro.webp": {
+  "/img/productos/macbook-pro-v8.webp": {
     autor: "AzureSaturn",
     licencia: "CC0",
     licenciaUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
     fuente: "https://commons.wikimedia.org/wiki/File:MacBook_Pro_(14-inch,_M5,_Space_Black).jpg",
+    generada: true,
   },
 };

@@ -75,7 +75,7 @@ export function DetalleProducto({ p, lang }: { p: Producto; lang: Locale }) {
         )}
         {credito && (
           <p className="secundario mt-3 text-xs" data-testid="credito-foto">
-            {t.fotoDe}{" "}
+            {credito.generada ? t.imagenIa : t.fotoDe}{" "}
             <a href={credito.fuente} target="_blank" rel="noopener noreferrer" className="enlace">
               {credito.autor}
             </a>{" "}
@@ -83,7 +83,7 @@ export function DetalleProducto({ p, lang }: { p: Producto; lang: Locale }) {
             <a href={credito.licenciaUrl} target="_blank" rel="noopener noreferrer license" className="enlace">
               {credito.licencia}
             </a>
-            {credito.licencia.startsWith("CC BY") && ` · ${t.fotoAdaptada}`}
+            {credito.licencia.startsWith("CC BY") && !credito.generada && ` · ${t.fotoAdaptada}`}
             {credito.ia && ` · ${t.fotoCorrea}`}
             {credito.limpia && ` · ${t.fotoLimpia}`}
           </p>
